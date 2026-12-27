@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-espresso: var(--espresso);
+  --font-sans: var(--font-geist-sans), "Geist", system-ui, sans-serif;
+  --font-serif: var(--font-instrument-serif), "Instrument Serif", Georgia, serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root {
+  /* Warm Light Editorial (Default) */
+  --background: #FDFCF8;
+  --foreground: #1C1917;
+  --surface: #F4F1EA;
+  --surface-elevated: #FFFFFF;
+  --muted: #6B655E;
+  --border: rgba(28, 25, 23, 0.12);
+  --border-strong: rgba(28, 25, 23, 0.22);
+  --accent: #1D4ED8;
+  --accent-soft: rgba(29, 78, 216, 0.08);
+  --accent-foreground: #FFFFFF;
+  --espresso: #2A1E17;
+  --paper-dot: rgba(28, 25, 23, 0.06);
+  color-scheme: light;
+}
+
+html.dark,
+.dark {
+  /* Warm Dark Editorial (Optional Toggle) */
+  --background: #11100F;
+  --foreground: #F5F2EB;
+  --surface: #1A1816;
+  --surface-elevated: #211E1B;
+  --muted: #A39B91;
+  --border: rgba(245, 242, 235, 0.12);
+  --border-strong: rgba(245, 242, 235, 0.24);
+  --accent: #60A5FA;
+  --accent-soft: rgba(96, 165, 250, 0.14);
+  --accent-foreground: #0B1220;
+  --espresso: #0C0B0A;
+  --paper-dot: rgba(245, 242, 235, 0.05);
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 280ms ease, color 280ms ease;
+}
+
+/* Tactile fine paper grain overlay (Ryan Brewer / Manish inspiration) */
+.paper-grain {
+  background-image: radial-gradient(var(--paper-dot) 0.75px, transparent 0.75px);
+  background-size: 18px 18px;
+}
+
+/* Crisp hairline rule */
+.hairline {
+  border-color: var(--border);
+}
+
+/* Serif italic helper */
+.editorial-serif {
+  font-family: var(--font-serif);
+  letter-spacing: -0.02em;
+}
+
+/* Subtle horizontal marquee */
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 36s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+}
