@@ -6,7 +6,6 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import PluckedText from "@/components/kokonutui/plucked-text";
 import ScrollIndex from "@/components/kokonutui/scroll-index";
 import GithubActivityTerrain from "@/components/ui/GithubActivityTerrain";
-import LiveClock from "@/components/ui/LiveClock";
 import { SITE } from "@/lib/data";
 
 export default function HomePage() {
@@ -40,40 +39,14 @@ export default function HomePage() {
       >
         {/* ─── HERO ─── */}
         <section className="relative w-full pt-8 sm:pt-12 md:pt-14 pb-10 space-y-8 overflow-x-clip">
+          <span data-index-heading="" className="sr-only">Intro</span>
           <div className="relative space-y-5">
             <motion.div
-              data-index-heading=""
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.75, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
               className="relative space-y-2"
             >
-              {/* Small dotted arrow nudging visitors to pluck the name */}
-              <div
-                aria-hidden="true"
-                className="hidden lg:flex items-center gap-1 absolute -left-28 top-1/3 -translate-y-1/2 pointer-events-none select-none text-[var(--muted)]/85"
-              >
-                <span className="font-mono text-[10px] italic -rotate-3">
-                  pluck me
-                </span>
-                <svg width="46" height="20" viewBox="0 0 46 20" fill="none">
-                  <path
-                    d="M2 12 C 16 18, 30 14, 42 8"
-                    stroke="currentColor"
-                    strokeWidth="1.2"
-                    strokeDasharray="3 3"
-                    strokeLinecap="round"
-                  />
-                  <path
-                    d="M36 6 L 43 7.5 L 39 13.5"
-                    stroke="currentColor"
-                    strokeWidth="1.2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </div>
-
               <PluckedText
                 text={SITE.name}
                 tension={1.1}
@@ -105,18 +78,6 @@ export default function HomePage() {
                 Say hello
               </Link>
             </motion.div>
-          </div>
-
-          {/* Single Metadata Bar */}
-          <div className="border-y border-[var(--border)] py-3.5 flex flex-wrap items-center justify-between gap-3 text-[11px] font-mono uppercase tracking-wider text-[var(--muted)]">
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-              <span>{SITE.role}</span>
-              <span className="hidden sm:inline opacity-40">/</span>
-              <span>{SITE.location}</span>
-            </div>
-            <span className="text-[var(--foreground)]">
-              <LiveClock timezone={SITE.timezone} />
-            </span>
           </div>
         </section>
 
