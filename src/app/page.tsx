@@ -2,16 +2,17 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import PluckedText from "@/components/kokonutui/plucked-text";
+import GithubActivityTerrain from "@/components/ui/GithubActivityTerrain";
 import LiveClock from "@/components/ui/LiveClock";
 import { SITE } from "@/lib/data";
 
 export default function HomePage() {
   return (
-    <main className="flex-1 w-full flex flex-col justify-center">
-      {/* ─── HERO ONLY ─── */}
-      <section className="max-w-6xl mx-auto w-full px-4 sm:px-6 md:px-10 py-16 sm:py-24 md:py-28 space-y-10 overflow-x-clip">
+    <main className="flex-1 w-full">
+      {/* ─── HERO ─── */}
+      <section className="max-w-6xl mx-auto w-full px-4 sm:px-6 md:px-10 pt-16 sm:pt-24 md:pt-28 pb-14 space-y-10 overflow-x-clip">
         <div className="space-y-6">
           {/* Interactive KokonutUI PluckedText on Alvin Mutie */}
           <motion.div
@@ -68,6 +69,77 @@ export default function HomePage() {
           <span className="text-[var(--foreground)]">
             <LiveClock timezone={SITE.timezone} />
           </span>
+        </div>
+      </section>
+
+      {/* ─── ABOUT (moved from /about) ─── */}
+      <section className="max-w-6xl mx-auto w-full px-4 sm:px-6 md:px-10 py-14 md:py-20 space-y-20">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 items-start">
+          <div className="md:col-span-5 space-y-3">
+            <p className="font-mono text-[11px] uppercase tracking-widest text-[var(--accent)]">
+              About Me
+            </p>
+            <h2 className="editorial-serif text-4xl sm:text-5xl leading-[1.02]">
+              {SITE.name}.
+            </h2>
+            <div className="pt-2 space-y-1 font-mono text-xs text-[var(--muted)]">
+              <p>{SITE.location}</p>
+              <p className="text-[var(--foreground)]">
+                <LiveClock timezone={SITE.timezone} />
+              </p>
+            </div>
+          </div>
+
+          <div className="md:col-span-7 space-y-5 text-base leading-relaxed text-[var(--muted)]">
+            <p className="text-[var(--foreground)] text-lg leading-relaxed">
+              {SITE.bio}
+            </p>
+            <p>
+              I build cloud-based operational platforms and open-source developer tools, including{" "}
+              <a
+                href="https://shuleniadvantage.co.ke"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline underline-offset-4 text-[var(--accent)]"
+              >
+                Shuleni Advantage
+              </a>{" "}
+              and{" "}
+              <a
+                href="https://kaziniadvantage.co.ke"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline underline-offset-4 text-[var(--accent)]"
+              >
+                Kazini Advantage
+              </a>
+              .
+            </p>
+            <div className="flex flex-wrap gap-4 pt-2 font-mono text-xs uppercase tracking-wider">
+              <a
+                href={SITE.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-[var(--accent)] hover:underline"
+              >
+                GitHub <ArrowUpRight className="size-3.5" />
+              </a>
+              <Link
+                href="/projects"
+                className="inline-flex items-center gap-1 text-[var(--foreground)] hover:text-[var(--accent)]"
+              >
+                View work &amp; stack <ArrowRight className="size-3.5" />
+              </Link>
+            </div>
+          </div>
+        </div>
+
+        {/* Live Activity Terrain (auto morphs Flat <-> 3D Terrain on scroll) */}
+        <div className="space-y-5">
+          <p className="font-mono text-[11px] uppercase tracking-widest text-[var(--muted)]">
+            Contributions over the last 6 months
+          </p>
+          <GithubActivityTerrain />
         </div>
       </section>
     </main>

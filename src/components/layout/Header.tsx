@@ -11,7 +11,6 @@ const BASE_PATH = process.env.NODE_ENV === "production" ? "/my-portfolio" : "";
 
 const NAV_LINKS = [
   { href: "/projects", label: "Work" },
-  { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ];
 
