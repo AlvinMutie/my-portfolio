@@ -68,7 +68,7 @@ export default function ProjectPreview({
     >
       <div aria-hidden="true" className="absolute inset-0 paper-grain opacity-75" />
 
-      <div className="relative z-10 flex items-center justify-between gap-2 text-[10px] font-mono text-[var(--muted)]">
+      <div className="relative z-10 flex items-center justify-between gap-2 pr-10 text-[10px] font-mono text-[var(--muted)]">
         <span className="truncate">{meta.badge}</span>
         <span className={cn("font-semibold shrink-0", project.accentText)}>
           {project.number}

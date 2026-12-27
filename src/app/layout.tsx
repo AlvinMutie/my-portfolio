@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     template: "%s | Alvin Mutie",
   },
   description:
-    "Portfolio of Alvin Mutie. Problem-solving tools, web platforms, and open-source software built from Nairobi, Kenya.",
+    "Portfolio of Alvin Mutie. Problem-solving tools, web platforms, and open-source software.",
   appleWebApp: {
     capable: true,
     title: "Alvin Mutie",

@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import AsciiVideo from "@/components/ui/AsciiVideo";
-import LiveClock from "@/components/ui/LiveClock";
 import { SITE } from "@/lib/data";
 
 const BASE_PATH = process.env.NODE_ENV === "production" ? "/my-portfolio" : "";
@@ -16,7 +15,7 @@ export default function Footer() {
         style={{ paddingBottom: "calc(2rem + env(safe-area-inset-bottom))" }}
       >
         {/* Footer Links Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-8 text-sm">
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-8 text-sm max-w-2xl">
           <div className="space-y-3">
             <p className="font-mono text-[10px] uppercase tracking-widest text-[#334155]/70 dark:text-slate-400">
               Navigate
@@ -84,16 +83,6 @@ export default function Footer() {
                 </a>
               </li>
             </ul>
-          </div>
-
-          <div className="space-y-3">
-            <p className="font-mono text-[10px] uppercase tracking-widest text-[#334155]/70 dark:text-slate-400">
-              Local Time
-            </p>
-            <p className="text-[#0F172A] dark:text-slate-100 text-sm">
-              <LiveClock timezone={SITE.timezone} />
-            </p>
-            <p className="text-xs text-[#334155]/80 dark:text-slate-400">{SITE.location}</p>
           </div>
         </div>
 

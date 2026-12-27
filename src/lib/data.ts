@@ -37,8 +37,6 @@ export interface ProjectItem {
 export const SITE = {
   name: "Alvin Mutie",
   role: "Software Developer",
-  location: "Nairobi, Kenya",
-  timezone: "Africa/Nairobi",
   email: "mutiealvin0@gmail.com",
   github: "https://github.com/AlvinMutie",
   githubUsername: "AlvinMutie",

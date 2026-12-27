@@ -2,7 +2,6 @@
 
 import { ChevronLeft, ChevronRight, Github } from "lucide-react";
 import {
-  type CSSProperties,
   type RefObject,
   useCallback,
   useEffect,
@@ -451,15 +450,10 @@ export default function RepoCarouselRail({
             >
               <div className="kokonutui-rail-tilt group/rail-card relative">
                 <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] shadow-sm">
-                  <div
-                    className="kokonutui-rail-layer absolute inset-y-0 -left-[10%] w-[120%] h-full"
-                    style={{ "--rail-depth": "6%" } as CSSProperties}
-                  >
-                    <ProjectPreview
-                      project={project}
-                      className="rounded-none border-0 h-full"
-                    />
-                  </div>
+                  <ProjectPreview
+                    project={project}
+                    className="rounded-none border-0 h-full w-full"
+                  />
                   <span className="absolute top-3 right-3 z-10 grid size-8 place-items-center rounded-full bg-white/90 dark:bg-zinc-900/90 text-[var(--foreground)] border border-[var(--border)] shadow-xs">
                     <Github className="size-3.5" />
                   </span>

@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { Check, Copy } from "lucide-react";
 import { BalloonText } from "@/components/kokonutui/balloon-text";
-import LiveClock from "@/components/ui/LiveClock";
 import { SITE } from "@/lib/data";
 
 export default function ContactPage() {
@@ -38,10 +37,6 @@ export default function ContactPage() {
           <div className="md:col-span-4 space-y-1.5">
             <p className="text-lg font-medium tracking-tight text-white">
               Say hello
-            </p>
-            <p className="text-sm text-white/75">{SITE.location}</p>
-            <p className="text-xs text-white/65 pt-1">
-              <LiveClock timezone={SITE.timezone} />
             </p>
           </div>
 
