@@ -5,7 +5,6 @@ import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import PluckedText from "@/components/kokonutui/plucked-text";
 import LiveClock from "@/components/ui/LiveClock";
-import CopyEmailButton from "@/components/ui/CopyEmailButton";
 import { SITE } from "@/lib/data";
 
 export default function HomePage() {
@@ -72,24 +71,12 @@ export default function HomePage() {
           </motion.div>
         </div>
 
-        {/* Minimal Inline Metadata Bar */}
-        <div className="border-y border-[var(--border)] py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-[11px] font-mono uppercase tracking-wider text-[var(--muted)]">
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
-            <span>{SITE.role}</span>
-            <span className="hidden sm:inline opacity-40">/</span>
-            <span className="text-[var(--foreground)]">
-              <LiveClock timezone={SITE.timezone} />
-            </span>
-          </div>
-          <div className="flex flex-wrap items-center gap-2.5">
-            <a
-              href={`mailto:${SITE.email}`}
-              className="text-[var(--foreground)] normal-case font-medium hover:text-[var(--accent)] transition-colors break-all"
-            >
-              {SITE.email}
-            </a>
-            <CopyEmailButton email={SITE.email} label="Copy" />
-          </div>
+        {/* Minimal Inline Metadata Bar (no duplicate email here; email lives in Footer) */}
+        <div className="border-y border-[var(--border)] py-3.5 flex flex-wrap items-center justify-between gap-3 text-[11px] font-mono uppercase tracking-wider text-[var(--muted)]">
+          <span>{SITE.role}</span>
+          <span className="text-[var(--foreground)]">
+            <LiveClock timezone={SITE.timezone} />
+          </span>
         </div>
       </section>
     </main>

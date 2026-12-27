@@ -6,26 +6,15 @@ import CopyEmailButton from "@/components/ui/CopyEmailButton";
 import LiveClock from "@/components/ui/LiveClock";
 import { SITE } from "@/lib/data";
 
-const ASCII_ART = `
-   ___    __ _    __ ____ _   __
-  / _ |  / /| |  / //  _// | / /
- / __ | / / | | / / / / /  |/ /
-/_/ |_|/_/  |___/ /___//_/|_/
-`.trimStart();
-
 export default function Footer() {
   return (
     <footer className="relative overflow-hidden border-t border-[var(--border)] bg-gradient-to-b from-[#FDFCF8] via-[#DCE9FE] to-[#93C5FD] dark:from-[#11100F] dark:via-[#11203D] dark:to-[#0A162C] text-[#0F172A] dark:text-[#F1F5F9] transition-colors">
-      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 md:px-10 pt-14 pb-10 space-y-12">
-        {/* ASCII Art + Direct Email */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 border-b border-[#0F172A]/12 dark:border-white/15 pb-10">
-          <pre
-            aria-label="Alvin ASCII wordmark"
-            className="font-mono text-[9px] sm:text-xs leading-[1.2] text-[#1D4ED8] dark:text-[#93C5FD] select-none overflow-x-auto max-w-full"
-          >
-            {ASCII_ART}
-          </pre>
-
+      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 md:px-10 pt-14 pb-10 space-y-10">
+        {/* Direct Email Row */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#0F172A]/12 dark:border-white/15 pb-8">
+          <p className="font-mono text-[11px] uppercase tracking-widest text-[#334155]/80 dark:text-slate-300">
+            Get in touch
+          </p>
           <div className="flex flex-wrap items-center gap-3">
             <a
               href={`mailto:${SITE.email}`}

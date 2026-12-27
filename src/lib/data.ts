@@ -186,9 +186,9 @@ export const PROJECTS: ProjectItem[] = [
     number: "07",
     title: "FCSD (MyLife OS)",
     outcome: "Coordinated academic, skills & career OS for students",
-    tagline: "Full-stack personal productivity platform for JKUAT SODeL students",
+    tagline: "Full-stack personal productivity platform for students",
     description:
-      "An integrated personal operating system combining academics, technical skills development, career growth, and job applications. Features an adaptive scheduling engine, distinction tracker, and a Chrome extension for JKUAT SODeL integration.",
+      "An integrated personal operating system combining academics, technical skills development, career growth, and job applications. Features an adaptive scheduling engine, distinction tracker, and a companion Chrome extension.",
     category: "Full Stack",
     status: "GitHub",
     featured: false,
@@ -200,7 +200,7 @@ export const PROJECTS: ProjectItem[] = [
     highlights: [
       "Adaptive scheduling engine balancing study deadlines and skill growth",
       "Academic distinction tracker and job application pipeline",
-      "Companion Chrome extension for JKUAT SODeL integration",
+      "Companion Chrome extension for academic portal integration",
     ],
   },
   {

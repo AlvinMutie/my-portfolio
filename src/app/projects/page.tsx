@@ -4,118 +4,29 @@ import { useState, useEffect } from "react";
 import { ArrowUpRight, Github, Globe, X, CheckCircle2 } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import type { DeckCard } from "@/components/kokonutui/card-stack";
+import LightboxGrid, { type LightboxImage } from "@/components/kokonutui/lightbox-grid";
 import ProjectPreview from "@/components/ui/ProjectPreview";
 import StackIconGrid from "@/components/ui/StackIconGrid";
 import { PROJECTS, type ProjectItem } from "@/lib/data";
 
-function LiveSiteOverview({
-  project,
-  onOpenDetails,
-}: {
-  project: ProjectItem;
-  onOpenDetails: (p: ProjectItem) => void;
-}) {
-  const [iframeLoaded, setIframeLoaded] = useState(false);
+const BASE_PATH = process.env.NODE_ENV === "production" ? "/my-portfolio" : "";
 
-  return (
-    <article className="group space-y-4">
-      <div
-        role="button"
-        tabIndex={0}
-        onClick={() => onOpenDetails(project)}
-        onKeyDown={(e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            onOpenDetails(project);
-          }
-        }}
-        className="relative rounded-3xl overflow-hidden border border-[var(--border)] bg-[var(--surface-elevated)] transition-all duration-300 hover:border-[var(--accent)] hover:-translate-y-1 hover:shadow-xl cursor-pointer"
-      >
-        {/* Minimal Browser Bar */}
-        <div className="flex items-center justify-between gap-3 px-4 py-2.5 border-b border-[var(--border)] bg-[var(--surface)]/90 text-[11px] font-mono text-[var(--muted)]">
-          <div className="flex items-center gap-1.5 shrink-0">
-            <span className="size-2.5 rounded-full bg-rose-400/80" />
-            <span className="size-2.5 rounded-full bg-amber-400/80" />
-            <span className="size-2.5 rounded-full bg-emerald-400/80" />
-          </div>
-          <span className="truncate flex-1 text-center opacity-80">
-            {project.liveUrl?.replace(/^https?:\/\//, "")}
-          </span>
-          <span className="inline-flex items-center gap-1.5 shrink-0 text-[10px] uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
-            <span className="size-1.5 rounded-full bg-emerald-500 animate-pulse" />
-            Live
-          </span>
-        </div>
-
-        {/* Live Iframe Preview Viewport */}
-        <div className="relative w-full h-[260px] sm:h-[340px] md:h-[420px] overflow-hidden bg-[var(--surface)]">
-          {/* Fallback visible while loading */}
-          {!iframeLoaded && (
-            <div className="absolute inset-0 z-0">
-              <ProjectPreview project={project} className="rounded-none border-0 h-full" />
-            </div>
-          )}
-
-          {project.liveUrl && (
-            <iframe
-              src={project.liveUrl}
-              title={`Live preview of ${project.title}`}
-              loading="lazy"
-              sandbox="allow-scripts allow-same-origin"
-              onLoad={() => setIframeLoaded(true)}
-              className="relative z-10 w-[160%] h-[160%] origin-top-left scale-[0.625] border-0 pointer-events-none bg-white"
-            />
-          )}
-
-          {/* Hover hint overlay */}
-          <div className="absolute inset-0 z-20 flex items-end justify-end p-4 bg-gradient-to-t from-black/25 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-200">
-            <span className="px-4 py-2 rounded-full bg-[#1C1917]/90 text-white font-mono text-[11px] uppercase tracking-wider shadow-md">
-              View overview &amp; stack
-            </span>
-          </div>
-        </div>
-      </div>
-
-      {/* Linda Jolly style metadata bar */}
-      <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 px-1">
-        <div className="space-y-1">
-          <button
-            type="button"
-            onClick={() => onOpenDetails(project)}
-            className="inline-flex items-center gap-2 font-sans text-sm sm:text-base font-semibold uppercase tracking-wide text-[var(--foreground)] group-hover:text-[var(--accent)] transition-colors cursor-pointer text-left"
-          >
-            <span>{project.title}</span>
-            <ArrowUpRight className="size-4 opacity-50 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100" />
-          </button>
-          <p className="text-sm text-[var(--muted)]">
-            {project.outcome} · {project.category}
-          </p>
-        </div>
-
-        <div className="flex items-center gap-4 shrink-0 font-mono text-[11px] uppercase tracking-wider">
-          <button
-            type="button"
-            onClick={() => onOpenDetails(project)}
-            className="text-[var(--muted)] hover:text-[var(--foreground)] transition-colors cursor-pointer"
-          >
-            Details
-          </button>
-          {project.liveUrl && (
-            <a
-              href={project.liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-[var(--accent)] hover:underline underline-offset-4"
-            >
-              <Globe className="size-3.5" />
-              Open live
-            </a>
-          )}
-        </div>
-      </div>
-    </article>
-  );
-}
+const SHIPPED_IMAGES: LightboxImage[] = [
+  {
+    src: `${BASE_PATH}/previews/shuleni.png`,
+    alt: "Shuleni Advantage live dashboard and landing page",
+    width: 1440,
+    height: 900,
+    caption: "Shuleni Advantage · shuleniadvantage.co.ke",
+  },
+  {
+    src: `${BASE_PATH}/previews/kazini.png`,
+    alt: "Kazini Advantage staff attendance dashboard and landing page",
+    width: 1440,
+    height: 900,
+    caption: "Kazini Advantage · kaziniadvantage.co.ke",
+  },
+];
 
 /** Uses KokonutUI CardStack's DeckCard format, arranged cleanly in a responsive grid (not stacked). */
 function GithubDeckCard({
@@ -140,7 +51,9 @@ function GithubDeckCard({
       <div className="flex-1 flex flex-col justify-between p-5 space-y-4 w-full">
         <div className="space-y-1.5">
           <div className="flex items-center justify-between gap-2 text-[10px] font-mono uppercase tracking-wider text-[var(--muted)]">
-            <span className={project.accentText}>{project.number} · {project.category}</span>
+            <span className={project.accentText}>
+              {project.number} · {project.category}
+            </span>
             <Github className="size-3.5 opacity-60 group-hover:opacity-100" />
           </div>
           <h3 className="text-lg font-semibold tracking-tight text-[var(--foreground)] group-hover:text-[var(--accent)] transition-colors">
@@ -209,16 +122,16 @@ export default function ProjectsPage() {
           Shipped products &amp; GitHub builds.
         </h1>
         <p className="text-sm sm:text-base text-[var(--muted)] leading-relaxed">
-          Click any shipped product or GitHub card to view what it is, what it does, and the tech stack behind it.
+          Browse live shipped snapshots in the lightbox or click any project below to inspect what it is, what it does, and its tech stack.
         </p>
       </header>
 
-      {/* ─── SECTION 1: SHIPPED (Live Overviews) ─── */}
-      <section className="space-y-12">
+      {/* ─── SECTION 1: SHIPPED (KokonutUI LightboxGrid with real live screenshots) ─── */}
+      <section className="space-y-10">
         <div className="flex items-end justify-between border-b border-[var(--border)] pb-4">
           <div className="space-y-1">
             <p className="font-mono text-[11px] uppercase tracking-widest text-[var(--accent)]">
-              01 / Live Overviews
+              01 / Live Screenshots
             </p>
             <h2 className="editorial-serif text-3xl sm:text-4xl">Shipped</h2>
           </div>
@@ -227,13 +140,75 @@ export default function ProjectsPage() {
           </span>
         </div>
 
-        <div className="space-y-16">
+        {/* LightboxGrid showing crisp real screenshots */}
+        <LightboxGrid
+          images={SHIPPED_IMAGES}
+          className="max-w-full [&>div]:grid-cols-1 sm:[&>div]:grid-cols-2"
+        />
+
+        {/* Clickable metadata rows for description, highlights & tech stack */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {shipped.map((project) => (
-            <LiveSiteOverview
+            <div
               key={project.slug}
-              project={project}
-              onOpenDetails={setActiveProject}
-            />
+              className="group rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] p-5 sm:p-6 flex flex-col justify-between gap-4 hover:border-[var(--accent)] transition-colors"
+            >
+              <div className="space-y-2">
+                <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-wider">
+                  <span className={project.accentText}>
+                    {project.number} · {project.category}
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400">
+                    <span className="size-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                    Live
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setActiveProject(project)}
+                  className="text-left inline-flex items-center gap-2 font-sans text-lg font-semibold text-[var(--foreground)] group-hover:text-[var(--accent)] transition-colors cursor-pointer"
+                >
+                  <span>{project.title}</span>
+                  <ArrowUpRight className="size-4 opacity-50 group-hover:opacity-100" />
+                </button>
+                <p className="text-sm text-[var(--muted)] leading-relaxed">
+                  {project.outcome}
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[var(--border)]">
+                <div className="flex flex-wrap gap-1.5">
+                  {project.tags.slice(0, 3).map((tag) => (
+                    <span
+                      key={tag}
+                      className="px-2.5 py-0.5 rounded-full text-[10px] font-mono bg-[var(--surface)] text-[var(--muted)]"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+                <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-wider">
+                  <button
+                    type="button"
+                    onClick={() => setActiveProject(project)}
+                    className="text-[var(--foreground)] hover:text-[var(--accent)] cursor-pointer"
+                  >
+                    Overview
+                  </button>
+                  {project.liveUrl && (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-[var(--accent)] hover:underline underline-offset-4"
+                    >
+                      <Globe className="size-3.5" />
+                      Site
+                    </a>
+                  )}
+                </div>
+              </div>
+            </div>
           ))}
         </div>
       </section>
@@ -281,7 +256,7 @@ export default function ProjectsPage() {
         <StackIconGrid />
       </section>
 
-      {/* ─── PROJECT BRIEF DETAILS MODAL (For both Shipped & GitHub projects) ─── */}
+      {/* ─── PROJECT BRIEF DETAILS MODAL ─── */}
       <AnimatePresence>
         {activeProject && (
           <div
@@ -332,7 +307,6 @@ export default function ProjectsPage() {
                   </p>
                 </div>
 
-                {/* What it does */}
                 <div className="space-y-3">
                   <h3 className="font-mono text-[11px] uppercase tracking-widest text-[var(--muted)]">
                     What it does
@@ -347,7 +321,6 @@ export default function ProjectsPage() {
                   </ul>
                 </div>
 
-                {/* Tech Stack */}
                 <div className="space-y-3">
                   <h3 className="font-mono text-[11px] uppercase tracking-widest text-[var(--muted)]">
                     Tech stack
@@ -364,7 +337,6 @@ export default function ProjectsPage() {
                   </div>
                 </div>
 
-                {/* Actions */}
                 <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-[var(--border)]">
                   {activeProject.liveUrl && (
                     <a
