@@ -16,25 +16,20 @@ const ASCII_ART = `
 export default function Footer() {
   return (
     <footer className="relative overflow-hidden border-t border-[var(--border)] bg-gradient-to-b from-[#FDFCF8] via-[#DCE9FE] to-[#93C5FD] dark:from-[#11100F] dark:via-[#11203D] dark:to-[#0A162C] text-[#0F172A] dark:text-[#F1F5F9] transition-colors">
-      <div className="relative z-10 max-w-6xl mx-auto px-5 md:px-10 pt-16 pb-10 space-y-12">
-        {/* ASCII Art + Closing Prompt */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 border-b border-[#0F172A]/12 dark:border-white/15 pb-12">
-          <div className="space-y-4">
-            <pre
-              aria-label="Alvin Mutie ASCII wordmark"
-              className="font-mono text-[10px] sm:text-xs leading-[1.2] text-[#1D4ED8] dark:text-[#93C5FD] select-none overflow-x-auto"
-            >
-              {ASCII_ART}
-            </pre>
-            <p className="text-sm text-[#334155] dark:text-slate-300 max-w-md leading-relaxed">
-              Building thoughtful web platforms and open-source tools from {SITE.location}.
-            </p>
-          </div>
+      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 md:px-10 pt-14 pb-10 space-y-12">
+        {/* ASCII Art + Direct Email */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 border-b border-[#0F172A]/12 dark:border-white/15 pb-10">
+          <pre
+            aria-label="Alvin ASCII wordmark"
+            className="font-mono text-[9px] sm:text-xs leading-[1.2] text-[#1D4ED8] dark:text-[#93C5FD] select-none overflow-x-auto max-w-full"
+          >
+            {ASCII_ART}
+          </pre>
 
           <div className="flex flex-wrap items-center gap-3">
             <a
               href={`mailto:${SITE.email}`}
-              className="text-sm font-mono underline underline-offset-4 hover:text-[#1D4ED8] dark:hover:text-[#93C5FD] transition-colors"
+              className="text-sm font-mono underline underline-offset-4 hover:text-[#1D4ED8] dark:hover:text-[#93C5FD] transition-colors break-all"
             >
               {SITE.email}
             </a>

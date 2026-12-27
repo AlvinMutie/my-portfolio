@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Sun, Moon, Search, Menu, X } from "lucide-react";
+import { Search, Menu, X } from "lucide-react";
+import SwitchButton from "@/components/kokonutui/switch-button";
 import { SITE } from "@/lib/data";
 
 const NAV_LINKS = [
@@ -15,34 +16,18 @@ const NAV_LINKS = [
 export default function Header() {
   const pathname = usePathname() || "/";
   const normalized = pathname.replace(/^\/my-portfolio/, "") || "/";
-  const [isDark, setIsDark] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  useEffect(() => {
-    setIsDark(document.documentElement.classList.contains("dark"));
-    const mo = new MutationObserver(() => {
-      setIsDark(document.documentElement.classList.contains("dark"));
-    });
-    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
-    return () => mo.disconnect();
-  }, []);
-
-  const toggleTheme = () => {
-    const root = document.documentElement;
-    const nextDark = !root.classList.contains("dark");
-    root.classList.toggle("dark", nextDark);
-    root.style.colorScheme = nextDark ? "dark" : "light";
-    localStorage.setItem("theme", nextDark ? "dark" : "light");
-  };
-
   return (
-    <header className="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--background)]/88 backdrop-blur-md">
-      <div className="max-w-6xl mx-auto px-5 md:px-10 h-16 flex items-center justify-between gap-4">
-        <Link href="/" className="inline-flex items-center gap-2.5 group">
+    <header className="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--background)]/90 backdrop-blur-md">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 md:px-10 h-16 flex items-center justify-between gap-3">
+        <Link href="/" className="inline-flex items-center gap-2.5 group shrink-0">
           <span className="size-7 rounded-lg bg-[var(--espresso)] dark:bg-[#F5F2EB] text-[#FDFCF8] dark:text-[#11100F] flex items-center justify-center font-mono text-[11px] font-bold transition-transform group-hover:-rotate-6">
             AM
           </span>
-          <span className="font-semibold text-sm tracking-tight">{SITE.name}</span>
+          <span className="font-semibold text-sm tracking-tight whitespace-nowrap">
+            {SITE.name}
+          </span>
         </Link>
 
         <nav aria-label="Primary" className="hidden md:flex items-center gap-7">
@@ -69,7 +54,7 @@ export default function Header() {
           })}
         </nav>
 
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-2 shrink-0">
           <button
             type="button"
             onClick={() => window.dispatchEvent(new CustomEvent("open-command-palette"))}
@@ -80,14 +65,7 @@ export default function Header() {
             <span className="hidden lg:inline">⌘K</span>
           </button>
 
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-label="Toggle color theme"
-            className="inline-flex items-center justify-center size-8 rounded-full border border-[var(--border)] text-[var(--muted)] hover:text-[var(--foreground)] hover:border-[var(--border-strong)] transition-colors cursor-pointer"
-          >
-            {isDark ? <Sun className="size-3.5" /> : <Moon className="size-3.5" />}
-          </button>
+          <SwitchButton size="sm" showLabel={false} />
 
           <button
             type="button"
