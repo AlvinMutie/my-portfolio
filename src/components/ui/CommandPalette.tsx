@@ -8,13 +8,9 @@ import {
   Home,
   FolderOpen,
   User,
-  Sprout,
-  Clock,
   Wrench,
   Mail,
   SunMoon,
-  Volume2,
-  VolumeX,
   Copy,
   Check,
   CornerDownLeft,
@@ -22,7 +18,6 @@ import {
   X,
 } from "lucide-react";
 import { PROJECTS, SITE } from "@/lib/data";
-import { isSoundEnabled, playTick, setSoundEnabled } from "@/lib/sound";
 
 interface ActionItem {
   id: string;
@@ -40,16 +35,6 @@ export default function CommandPalette() {
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState(0);
   const [copied, setCopied] = useState(false);
-  const [soundOn, setSoundOn] = useState(false);
-
-  useEffect(() => {
-    setSoundOn(isSoundEnabled());
-    const onSoundChange = (e: Event) => {
-      setSoundOn(Boolean((e as CustomEvent<boolean>).detail));
-    };
-    window.addEventListener("sound-setting-changed", onSoundChange);
-    return () => window.removeEventListener("sound-setting-changed", onSoundChange);
-  }, []);
 
   const toggleTheme = () => {
     const root = document.documentElement;
@@ -57,25 +42,16 @@ export default function CommandPalette() {
     root.classList.toggle("dark", nextDark);
     root.style.colorScheme = nextDark ? "dark" : "light";
     localStorage.setItem("theme", nextDark ? "dark" : "light");
-    playTick("toggle");
-  };
-
-  const toggleSound = () => {
-    const next = !isSoundEnabled();
-    setSoundEnabled(next);
-    if (next) playTick("toggle", true);
   };
 
   const actions = useMemo<ActionItem[]>(() => {
     return [
       { id: "home", label: "Home", hint: "Overview", group: "Pages", icon: <Home className="size-4" />, run: () => router.push("/") },
-      { id: "projects", label: "Projects", hint: "Case studies & index", group: "Pages", icon: <FolderOpen className="size-4" />, run: () => router.push("/projects") },
-      { id: "about", label: "About", hint: "Story & timeline", group: "Pages", icon: <User className="size-4" />, run: () => router.push("/about") },
-      { id: "garden", label: "Garden", hint: "Notes & experiments", group: "Pages", icon: <Sprout className="size-4" />, run: () => router.push("/garden") },
-      { id: "now", label: "Now", hint: "Current focus", group: "Pages", icon: <Clock className="size-4" />, run: () => router.push("/now") },
-      { id: "uses", label: "Uses", hint: "Tools & setup", group: "Pages", icon: <Wrench className="size-4" />, run: () => router.push("/uses") },
-      { id: "contact", label: "Contact", hint: "Say hello", group: "Pages", icon: <Mail className="size-4" />, run: () => router.push("/contact") },
-      ...PROJECTS.filter((p) => !p.locked).map((p) => ({
+      { id: "projects", label: "Work", hint: "Real projects", group: "Pages", icon: <FolderOpen className="size-4" />, run: () => router.push("/projects") },
+      { id: "about", label: "About", hint: "Profile & GitHub", group: "Pages", icon: <User className="size-4" />, run: () => router.push("/about") },
+      { id: "uses", label: "Stack", hint: "Languages & tools", group: "Pages", icon: <Wrench className="size-4" />, run: () => router.push("/uses") },
+      { id: "contact", label: "Contact", hint: "Get in touch", group: "Pages", icon: <Mail className="size-4" />, run: () => router.push("/contact") },
+      ...PROJECTS.map((p) => ({
         id: `proj-${p.slug}`,
         label: p.title,
         hint: p.category,
@@ -96,16 +72,8 @@ export default function CommandPalette() {
         },
       },
       { id: "theme", label: "Toggle Light / Dark theme", hint: "Appearance", group: "Actions", icon: <SunMoon className="size-4" />, run: toggleTheme },
-      {
-        id: "sound",
-        label: soundOn ? "Mute UI sounds" : "Enable UI sounds",
-        hint: soundOn ? "Currently on" : "Currently muted",
-        group: "Actions",
-        icon: soundOn ? <Volume2 className="size-4" /> : <VolumeX className="size-4" />,
-        run: toggleSound,
-      },
     ];
-  }, [router, copied, soundOn]);
+  }, [router, copied]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -126,7 +94,6 @@ export default function CommandPalette() {
     const onKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
-        playTick("soft");
         setOpen((v) => !v);
       } else if (e.key === "Escape") {
         setOpen(false);
@@ -147,7 +114,6 @@ export default function CommandPalette() {
   }, [open]);
 
   const runAction = (action: ActionItem) => {
-    playTick("click");
     action.run();
     if (action.id !== "copy-email") setOpen(false);
   };

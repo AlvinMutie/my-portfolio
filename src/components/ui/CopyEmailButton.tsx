@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { Check, Copy } from "lucide-react";
-import { playTick } from "@/lib/sound";
 import { cn } from "@/lib/utils";
 
 interface CopyEmailButtonProps {
@@ -13,19 +12,18 @@ interface CopyEmailButtonProps {
 
 export default function CopyEmailButton({
   email,
-  label = "Click to copy",
+  label = "Copy",
   className,
 }: CopyEmailButtonProps) {
   const [copied, setCopied] = useState(false);
 
   const handleCopy = async () => {
-    playTick("click");
     try {
       await navigator.clipboard.writeText(email);
       setCopied(true);
       setTimeout(() => setCopied(false), 1800);
     } catch {
-      // Fallback ignored
+      // Ignore clipboard failures
     }
   };
 

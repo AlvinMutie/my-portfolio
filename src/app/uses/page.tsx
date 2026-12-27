@@ -1,37 +1,36 @@
-import { USES_GROUPS } from "@/lib/data";
+import { REAL_STACK } from "@/lib/data";
 
-export const metadata = { title: "Uses" };
+export const metadata = { title: "Stack" };
 
 export default function UsesPage() {
   return (
     <main className="max-w-4xl mx-auto w-full px-5 md:px-10 py-14 md:py-20 space-y-14">
       <header className="space-y-4 max-w-2xl">
         <p className="font-mono text-[11px] uppercase tracking-widest text-[var(--accent)]">
-          /uses
+          Stack
         </p>
         <h1 className="editorial-serif text-5xl sm:text-6xl leading-[0.98]">
-          Tools, stack &amp; daily setup.
+          Languages, frameworks &amp; tools.
         </h1>
         <p className="text-sm sm:text-base text-[var(--muted)]">
-          The software, languages, and infrastructure I reach for most often.
+          Derived directly from my public repositories on GitHub.
         </p>
       </header>
 
       <div className="space-y-12">
-        {USES_GROUPS.map((group) => (
+        {REAL_STACK.map((group) => (
           <section key={group.title} className="space-y-4">
             <h2 className="font-mono text-xs uppercase tracking-widest text-[var(--muted)]">
               {group.title}
             </h2>
-            <div className="border-t border-[var(--border)] divide-y divide-[var(--border)]">
+            <div className="border-t border-[var(--border)] py-5 flex flex-wrap gap-2">
               {group.items.map((item) => (
-                <div
-                  key={item.name}
-                  className="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1"
+                <span
+                  key={item}
+                  className="px-3.5 py-2 rounded-full text-xs font-mono border border-[var(--border)] bg-[var(--surface-elevated)]"
                 >
-                  <span className="font-semibold text-sm">{item.name}</span>
-                  <span className="text-sm text-[var(--muted)]">{item.note}</span>
-                </div>
+                  {item}
+                </span>
               ))}
             </div>
           </section>

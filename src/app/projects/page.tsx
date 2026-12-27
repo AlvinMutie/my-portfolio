@@ -3,12 +3,18 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Lock, Search } from "lucide-react";
+import { ArrowUpRight, Search } from "lucide-react";
 import ProjectPreview from "@/components/ui/ProjectPreview";
 import { PROJECTS, type ProjectCategory } from "@/lib/data";
-import { playTick } from "@/lib/sound";
 
-const CATEGORIES: ProjectCategory[] = ["All", "Full Stack", "AI & Tools", "UI & Motion", "Systems"];
+const CATEGORIES: ProjectCategory[] = [
+  "All",
+  "Platforms",
+  "Full Stack",
+  "AI / ML",
+  "Mobile",
+  "Systems",
+];
 
 export default function ProjectsPage() {
   const [category, setCategory] = useState<ProjectCategory>("All");
@@ -31,13 +37,13 @@ export default function ProjectsPage() {
     <main className="max-w-6xl mx-auto w-full px-5 md:px-10 py-14 md:py-20 space-y-14">
       <div className="space-y-4 max-w-2xl">
         <p className="font-mono text-[11px] uppercase tracking-widest text-[var(--accent)]">
-          Selected Work &amp; Archive
+          Selected Work [0{PROJECTS.length}]
         </p>
         <h1 className="editorial-serif text-5xl sm:text-6xl leading-[0.98]">
-          Things I&apos;ve designed, built &amp; shipped.
+          Real products &amp; open-source repos.
         </h1>
         <p className="text-sm sm:text-base text-[var(--muted)] leading-relaxed">
-          Two-tier view: browse visual outcome cards below or jump straight down to the fast index directory.
+          Platforms built through Hechlink Ventures alongside public repositories from GitHub.
         </p>
       </div>
 
@@ -50,10 +56,7 @@ export default function ProjectsPage() {
               <button
                 key={cat}
                 type="button"
-                onClick={() => {
-                  playTick("soft");
-                  setCategory(cat);
-                }}
+                onClick={() => setCategory(cat)}
                 className={`relative px-3.5 py-1.5 rounded-full text-xs font-mono uppercase tracking-wider border transition-colors cursor-pointer ${
                   active
                     ? "border-[var(--accent)] text-[var(--accent-foreground)]"
@@ -92,7 +95,7 @@ export default function ProjectsPage() {
             className="group rounded-3xl border border-[var(--border)] bg-[var(--surface-elevated)] p-5 flex flex-col justify-between space-y-5 hover:border-[var(--border-strong)] transition-all"
           >
             <div className="space-y-4">
-              <Link href={project.locked ? "#" : `/projects/${project.slug}`} className="block h-52">
+              <Link href={`/projects/${project.slug}`} className="block h-52">
                 <ProjectPreview project={project} />
               </Link>
               <div className="flex items-center justify-between text-[11px] font-mono">
@@ -119,57 +122,38 @@ export default function ProjectsPage() {
                   </span>
                 ))}
               </div>
-              {project.locked ? (
-                <span className="inline-flex items-center gap-1 font-mono text-[11px] text-[var(--muted)]">
-                  <Lock className="size-3" /> Locked
-                </span>
-              ) : (
-                <Link
-                  href={`/projects/${project.slug}`}
-                  onClick={() => playTick("click")}
-                  className="inline-flex items-center gap-1 font-mono text-xs uppercase tracking-wider text-[var(--accent)]"
-                >
-                  Open <ArrowUpRight className="size-3.5" />
-                </Link>
-              )}
+              <Link
+                href={`/projects/${project.slug}`}
+                className="inline-flex items-center gap-1 font-mono text-xs uppercase tracking-wider text-[var(--accent)] shrink-0"
+              >
+                Open <ArrowUpRight className="size-3.5" />
+              </Link>
             </div>
           </div>
         ))}
       </div>
 
-      {/* Swiss Index Table */}
+      {/* Index Table */}
       <section className="pt-6 space-y-4">
         <p className="font-mono text-[11px] uppercase tracking-widest text-[var(--muted)]">
           Quick Directory [0{PROJECTS.length}]
         </p>
         <div className="border-t border-[var(--border)] divide-y divide-[var(--border)]">
-          {PROJECTS.map((project) =>
-            project.locked ? (
-              <div
-                key={project.slug}
-                className="flex items-center justify-between py-4 px-2 font-mono text-xs uppercase tracking-wider text-[var(--muted)]/70"
-              >
-                <span className="flex items-center gap-3">
-                  <Lock className="size-3.5" /> {project.title}
-                </span>
-                <span>Coming Soon</span>
-              </div>
-            ) : (
-              <Link
-                key={project.slug}
-                href={`/projects/${project.slug}`}
-                className="group flex flex-col sm:flex-row sm:items-center justify-between gap-2 py-4 px-2 hover:bg-[var(--accent)] hover:text-[var(--accent-foreground)] transition-colors duration-150"
-              >
-                <span className="flex items-center gap-3 font-mono text-xs uppercase tracking-wider font-semibold">
-                  <ArrowUpRight className="size-3.5" />
-                  <span className="group-hover:underline underline-offset-4">{project.title}</span>
-                </span>
-                <span className="font-mono text-[11px] uppercase tracking-wider opacity-75">
-                  {project.tags.slice(0, 3).join(", ")} · {project.year}
-                </span>
-              </Link>
-            )
-          )}
+          {PROJECTS.map((project) => (
+            <Link
+              key={project.slug}
+              href={`/projects/${project.slug}`}
+              className="group flex flex-col sm:flex-row sm:items-center justify-between gap-2 py-4 px-2 hover:bg-[var(--accent)] hover:text-[var(--accent-foreground)] transition-colors duration-150"
+            >
+              <span className="flex items-center gap-3 font-mono text-xs uppercase tracking-wider font-semibold">
+                <ArrowUpRight className="size-3.5" />
+                <span className="group-hover:underline underline-offset-4">{project.title}</span>
+              </span>
+              <span className="font-mono text-[11px] uppercase tracking-wider opacity-75">
+                {project.tags.slice(0, 3).join(", ")} · {project.status}
+              </span>
+            </Link>
+          ))}
         </div>
       </section>
     </main>

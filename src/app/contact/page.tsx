@@ -5,30 +5,16 @@ import { ArrowUpRight, CheckCircle2, Send } from "lucide-react";
 import CopyEmailButton from "@/components/ui/CopyEmailButton";
 import LiveClock from "@/components/ui/LiveClock";
 import { SITE } from "@/lib/data";
-import { playTick } from "@/lib/sound";
 
 export default function ContactPage() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [topic, setTopic] = useState("Full-Time Role");
   const [message, setMessage] = useState("");
   const [sent, setSent] = useState(false);
 
-  const handleSubmit = async (e: FormEvent) => {
+  const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
-    playTick("click");
-
-    if (SITE.formEndpoint) {
-      await fetch(SITE.formEndpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ name, email, topic, message }),
-      }).catch(() => {});
-      setSent(true);
-      return;
-    }
-
-    const subject = encodeURIComponent(`[Portfolio] ${topic} — ${name}`);
+    const subject = encodeURIComponent(`[Portfolio] Message from ${name}`);
     const body = encodeURIComponent(`Hi Alvin,\n\n${message}\n\n— ${name}\n${email}`);
     window.location.href = `mailto:${SITE.email}?subject=${subject}&body=${body}`;
     setSent(true);
@@ -39,15 +25,14 @@ export default function ContactPage() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
         <div className="lg:col-span-5 space-y-8">
           <div className="space-y-4">
-            <p className="font-mono text-[11px] uppercase tracking-widest text-[var(--accent)] inline-flex items-center gap-2">
-              <span className="size-2 rounded-full bg-emerald-500 animate-pulse" />
-              {SITE.availability}
+            <p className="font-mono text-[11px] uppercase tracking-widest text-[var(--accent)]">
+              Contact
             </p>
             <h1 className="editorial-serif text-5xl sm:text-6xl leading-[0.98]">
-              Say hello.
+              Get in touch.
             </h1>
             <p className="text-sm sm:text-base text-[var(--muted)] leading-relaxed">
-              Reach out for full-stack roles, freelance builds, or collaborations. Average reply time is {SITE.responseTime}.
+              Feel free to reach out via email or GitHub for collaborations, product inquiries, or engineering roles.
             </p>
           </div>
 
@@ -80,9 +65,11 @@ export default function ContactPage() {
               <a href={SITE.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:text-[var(--accent)]">
                 GitHub <ArrowUpRight className="size-3.5" />
               </a>
-              <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:text-[var(--accent)]">
-                LinkedIn <ArrowUpRight className="size-3.5" />
-              </a>
+              {SITE.linkedin && (
+                <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:text-[var(--accent)]">
+                  LinkedIn <ArrowUpRight className="size-3.5" />
+                </a>
+              )}
             </div>
           </div>
         </div>
@@ -92,7 +79,7 @@ export default function ContactPage() {
             {sent ? (
               <div className="py-12 text-center space-y-4">
                 <CheckCircle2 className="size-10 text-emerald-600 mx-auto" />
-                <h2 className="editorial-serif text-3xl">Message prepared!</h2>
+                <h2 className="editorial-serif text-3xl">Message prepared</h2>
                 <p className="text-sm text-[var(--muted)] max-w-sm mx-auto">
                   If your email app didn&apos;t open automatically, email{" "}
                   <a href={`mailto:${SITE.email}`} className="underline text-[var(--accent)]">
@@ -110,31 +97,6 @@ export default function ContactPage() {
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-5">
-                <div className="space-y-2">
-                  <p className="font-mono text-[10px] uppercase tracking-wider text-[var(--muted)]">
-                    Topic
-                  </p>
-                  <div className="flex flex-wrap gap-2">
-                    {["Full-Time Role", "Freelance", "Collaboration", "Just Hi"].map((t) => (
-                      <button
-                        key={t}
-                        type="button"
-                        onClick={() => {
-                          playTick("soft");
-                          setTopic(t);
-                        }}
-                        className={`px-3 py-1.5 rounded-full text-xs font-mono border transition-colors cursor-pointer ${
-                          topic === t
-                            ? "bg-[var(--accent)] border-[var(--accent)] text-[var(--accent-foreground)]"
-                            : "border-[var(--border)] text-[var(--muted)] hover:border-[var(--border-strong)]"
-                        }`}
-                      >
-                        {t}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <input
                     required
@@ -158,7 +120,7 @@ export default function ContactPage() {
                   rows={5}
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Tell me about the project, role, or idea..."
+                  placeholder="Write your message..."
                   className="w-full p-4 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm outline-none focus:border-[var(--accent)] resize-none"
                 />
 
