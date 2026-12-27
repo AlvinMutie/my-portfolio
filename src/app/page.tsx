@@ -11,12 +11,20 @@ import { SITE } from "@/lib/data";
 export default function HomePage() {
   return (
     <main className="flex-1 w-full">
-      {/* ─── HERO ─── */}
-      <section className="max-w-6xl mx-auto w-full px-4 sm:px-6 md:px-10 pt-16 sm:pt-24 md:pt-28 pb-14 space-y-10 overflow-x-clip">
-        <div className="space-y-6">
-          {/* Interactive KokonutUI PluckedText on Alvin Mutie */}
+      {/* ─── WELCOMING HERO ─── */}
+      <section className="max-w-5xl mx-auto w-full px-5 sm:px-6 md:px-10 pt-20 sm:pt-28 md:pt-32 pb-16 space-y-10 overflow-x-clip">
+        <div className="space-y-5">
+          <motion.p
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+            className="font-mono text-xs tracking-wide text-[var(--accent)]"
+          >
+            Welcome, glad you&apos;re here.
+          </motion.p>
+
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.75, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
             className="space-y-2"
@@ -25,33 +33,24 @@ export default function HomePage() {
               text={SITE.name}
               tension={1.1}
               strum={true}
-              className="w-full justify-start editorial-serif text-[clamp(2.8rem,9vw,6.8rem)] leading-none text-[var(--foreground)]"
+              className="w-full justify-start editorial-serif text-[clamp(2.8rem,9vw,6.4rem)] leading-none text-[var(--foreground)]"
             />
-            <p className="editorial-serif italic text-[clamp(1.55rem,4.2vw,3.1rem)] leading-[1.1] text-[var(--muted)]">
-              I like building software that actually helps.
+            <p className="editorial-serif italic text-[clamp(1.5rem,4vw,2.9rem)] leading-[1.12] text-[var(--muted)]">
+              I build software that makes everyday work a little easier.
             </p>
           </motion.div>
-
-          <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
-            className="text-sm sm:text-base text-[var(--muted)] max-w-xl leading-relaxed"
-          >
-            I&apos;m a developer who enjoys figuring out how things work and turning rough ideas into tools people can use every day. Feel free to look around.
-          </motion.p>
 
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="flex flex-wrap items-center gap-3 pt-1"
+            transition={{ duration: 0.7, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
+            className="flex flex-wrap items-center gap-3 pt-3"
           >
             <Link
               href="/projects"
               className="group inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-medium bg-[#1D4ED8] text-white hover:bg-[#1E40AF] transition-colors"
             >
-              <span>See what I&apos;ve built</span>
+              <span>See my work</span>
               <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
             </Link>
             <Link
@@ -63,44 +62,37 @@ export default function HomePage() {
           </motion.div>
         </div>
 
-        {/* Minimal Inline Metadata Bar */}
+        {/* Single Metadata Bar (shown once on the page) */}
         <div className="border-y border-[var(--border)] py-3.5 flex flex-wrap items-center justify-between gap-3 text-[11px] font-mono uppercase tracking-wider text-[var(--muted)]">
-          <span>{SITE.role}</span>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <span>{SITE.role}</span>
+            <span className="hidden sm:inline opacity-40">/</span>
+            <span>{SITE.location}</span>
+          </div>
           <span className="text-[var(--foreground)]">
             <LiveClock timezone={SITE.timezone} />
           </span>
         </div>
       </section>
 
-      {/* ─── ABOUT (moved from /about) ─── */}
-      <section className="max-w-6xl mx-auto w-full px-4 sm:px-6 md:px-10 py-14 md:py-20 space-y-20">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 items-start">
-          <div className="md:col-span-5 space-y-3">
-            <p className="font-mono text-[11px] uppercase tracking-widest text-[var(--accent)]">
-              About Me
-            </p>
-            <h2 className="editorial-serif text-4xl sm:text-5xl leading-[1.02]">
-              {SITE.name}.
-            </h2>
-            <div className="pt-2 space-y-1 font-mono text-xs text-[var(--muted)]">
-              <p>{SITE.location}</p>
-              <p className="text-[var(--foreground)]">
-                <LiveClock timezone={SITE.timezone} />
-              </p>
-            </div>
-          </div>
+      {/* ─── A BIT ABOUT ME (no repeated name, clock, or CTAs) ─── */}
+      <section className="max-w-5xl mx-auto w-full px-5 sm:px-6 md:px-10 py-10 md:py-16">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-10 items-start">
+          <p className="md:col-span-4 font-mono text-[11px] uppercase tracking-widest text-[var(--accent)] pt-1">
+            A bit about me
+          </p>
 
-          <div className="md:col-span-7 space-y-5 text-base leading-relaxed text-[var(--muted)]">
-            <p className="text-[var(--foreground)] text-lg leading-relaxed">
-              {SITE.bio}
+          <div className="md:col-span-8 space-y-5 text-base sm:text-[17px] leading-[1.7] text-[var(--muted)]">
+            <p className="text-[var(--foreground)]">
+              I&apos;m curious by nature and love figuring out how things fit together. Most of my time goes into turning rough ideas into practical tools people can actually use.
             </p>
             <p>
-              I build cloud-based operational platforms and open-source developer tools, including{" "}
+              Lately that&apos;s included live platforms like{" "}
               <a
                 href="https://shuleniadvantage.co.ke"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="underline underline-offset-4 text-[var(--accent)]"
+                className="underline decoration-[var(--accent)]/40 underline-offset-4 text-[var(--accent)] hover:decoration-[var(--accent)] transition-colors"
               >
                 Shuleni Advantage
               </a>{" "}
@@ -109,38 +101,37 @@ export default function HomePage() {
                 href="https://kaziniadvantage.co.ke"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="underline underline-offset-4 text-[var(--accent)]"
+                className="underline decoration-[var(--accent)]/40 underline-offset-4 text-[var(--accent)] hover:decoration-[var(--accent)] transition-colors"
               >
                 Kazini Advantage
               </a>
-              .
-            </p>
-            <div className="flex flex-wrap gap-4 pt-2 font-mono text-xs uppercase tracking-wider">
+              , along with a few open-source projects over on{" "}
               <a
                 href={SITE.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-[var(--accent)] hover:underline"
+                className="inline-flex items-center gap-0.5 underline decoration-[var(--foreground)]/30 underline-offset-4 text-[var(--foreground)] hover:text-[var(--accent)] hover:decoration-[var(--accent)] transition-colors"
               >
-                GitHub <ArrowUpRight className="size-3.5" />
+                GitHub
+                <ArrowUpRight className="size-3.5" />
               </a>
-              <Link
-                href="/projects"
-                className="inline-flex items-center gap-1 text-[var(--foreground)] hover:text-[var(--accent)]"
-              >
-                View work &amp; stack <ArrowRight className="size-3.5" />
-              </Link>
-            </div>
+              .
+            </p>
           </div>
         </div>
+      </section>
 
-        {/* Live Activity Terrain (auto morphs Flat <-> 3D Terrain on scroll) */}
-        <div className="space-y-5">
-          <p className="font-mono text-[11px] uppercase tracking-widest text-[var(--muted)]">
-            Contributions over the last 6 months
+      {/* ─── GITHUB ACTIVITY TERRAIN ─── */}
+      <section className="max-w-5xl mx-auto w-full px-5 sm:px-6 md:px-10 pt-10 pb-24 space-y-5">
+        <div className="space-y-1">
+          <p className="font-mono text-[11px] uppercase tracking-widest text-[var(--accent)]">
+            Lately
           </p>
-          <GithubActivityTerrain />
+          <h2 className="editorial-serif text-3xl sm:text-4xl">
+            Contributions over the last 6 months
+          </h2>
         </div>
+        <GithubActivityTerrain />
       </section>
     </main>
   );
