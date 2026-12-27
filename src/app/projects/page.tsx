@@ -4,27 +4,23 @@ import { useState, useEffect } from "react";
 import { ArrowUpRight, Github, Globe, X, CheckCircle2 } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import type { DeckCard } from "@/components/kokonutui/card-stack";
-import LightboxGrid, { type LightboxImage } from "@/components/kokonutui/lightbox-grid";
+import LenticularCard, { type LenticularFrame } from "@/components/kokonutui/lenticular-card";
 import ProjectPreview from "@/components/ui/ProjectPreview";
 import StackIconGrid from "@/components/ui/StackIconGrid";
 import { PROJECTS, type ProjectItem } from "@/lib/data";
 
 const BASE_PATH = process.env.NODE_ENV === "production" ? "/my-portfolio" : "";
 
-const SHIPPED_IMAGES: LightboxImage[] = [
+const SHIPPED_FRAMES: LenticularFrame[] = [
   {
     src: `${BASE_PATH}/previews/shuleni.png`,
-    alt: "Shuleni Advantage live dashboard and landing page",
-    width: 1440,
-    height: 900,
-    caption: "Shuleni Advantage · shuleniadvantage.co.ke",
+    title: "Shuleni Advantage",
+    detail: "School management & QR gate security",
   },
   {
     src: `${BASE_PATH}/previews/kazini.png`,
-    alt: "Kazini Advantage staff attendance dashboard and landing page",
-    width: 1440,
-    height: 900,
-    caption: "Kazini Advantage · kaziniadvantage.co.ke",
+    title: "Kazini Advantage",
+    detail: "QR + GPS staff attendance platform",
   },
 ];
 
@@ -122,16 +118,16 @@ export default function ProjectsPage() {
           Shipped products &amp; GitHub builds.
         </h1>
         <p className="text-sm sm:text-base text-[var(--muted)] leading-relaxed">
-          Browse live shipped snapshots in the lightbox or click any project below to inspect what it is, what it does, and its tech stack.
+          Tilt the card to flip between my live shipped products, or click any project below to see what it does and the stack behind it.
         </p>
       </header>
 
-      {/* ─── SECTION 1: SHIPPED (KokonutUI LightboxGrid with real live screenshots) ─── */}
+      {/* ─── SECTION 1: SHIPPED (KokonutUI LenticularCard) ─── */}
       <section className="space-y-10">
         <div className="flex items-end justify-between border-b border-[var(--border)] pb-4">
           <div className="space-y-1">
             <p className="font-mono text-[11px] uppercase tracking-widest text-[var(--accent)]">
-              01 / Live Screenshots
+              01 / Interactive Showcase
             </p>
             <h2 className="editorial-serif text-3xl sm:text-4xl">Shipped</h2>
           </div>
@@ -140,11 +136,17 @@ export default function ProjectsPage() {
           </span>
         </div>
 
-        {/* LightboxGrid showing crisp real screenshots */}
-        <LightboxGrid
-          images={SHIPPED_IMAGES}
-          className="max-w-full [&>div]:grid-cols-1 sm:[&>div]:grid-cols-2"
-        />
+        <div className="w-full flex flex-col items-center gap-3">
+          <LenticularCard
+            frames={SHIPPED_FRAMES}
+            defaultFrame={0}
+            rib={6}
+            className="w-full max-w-3xl aspect-[16/10]"
+          />
+          <p className="font-mono text-[11px] text-[var(--muted)] text-center">
+            Move your cursor or use arrow keys to tilt between Shuleni Advantage and Kazini Advantage
+          </p>
+        </div>
 
         {/* Clickable metadata rows for description, highlights & tech stack */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">

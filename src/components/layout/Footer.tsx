@@ -2,33 +2,13 @@
 
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import CopyEmailButton from "@/components/ui/CopyEmailButton";
 import LiveClock from "@/components/ui/LiveClock";
 import { SITE } from "@/lib/data";
 
 export default function Footer() {
   return (
     <footer className="relative overflow-hidden border-t border-[var(--border)] bg-gradient-to-b from-[#FDFCF8] via-[#DCE9FE] to-[#93C5FD] dark:from-[#11100F] dark:via-[#11203D] dark:to-[#0A162C] text-[#0F172A] dark:text-[#F1F5F9] transition-colors">
-      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 md:px-10 pt-14 pb-10 space-y-10">
-        {/* Direct Email Row */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#0F172A]/12 dark:border-white/15 pb-8">
-          <p className="font-mono text-[11px] uppercase tracking-widest text-[#334155]/80 dark:text-slate-300">
-            Get in touch
-          </p>
-          <div className="flex flex-wrap items-center gap-3">
-            <a
-              href={`mailto:${SITE.email}`}
-              className="text-sm font-mono underline underline-offset-4 hover:text-[#1D4ED8] dark:hover:text-[#93C5FD] transition-colors break-all"
-            >
-              {SITE.email}
-            </a>
-            <CopyEmailButton
-              email={SITE.email}
-              className="border-[#0F172A]/20 dark:border-white/25 text-[#0F172A] dark:text-slate-100 hover:border-[#1D4ED8] hover:text-[#1D4ED8] dark:hover:border-[#93C5FD] dark:hover:text-[#93C5FD]"
-            />
-          </div>
-        </div>
-
+      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 md:px-10 pt-12 pb-10 space-y-10">
         {/* Links */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-8 text-sm">
           <div className="space-y-3">

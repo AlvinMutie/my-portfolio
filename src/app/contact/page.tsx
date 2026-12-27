@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import { Check, Copy } from "lucide-react";
 import { BalloonText } from "@/components/kokonutui/balloon-text";
 import LiveClock from "@/components/ui/LiveClock";
@@ -34,11 +33,11 @@ export default function ContactPage() {
           />
         </div>
 
-        {/* Ryan Brewer inspired 2-column layout */}
+        {/* Natural, in-person Ryan Brewer style 2-column layout */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-start">
-          <div className="md:col-span-4 space-y-2">
+          <div className="md:col-span-4 space-y-1.5">
             <p className="text-lg font-medium tracking-tight text-white">
-              Contact
+              Say hello
             </p>
             <p className="text-sm text-white/75">{SITE.location}</p>
             <p className="text-xs text-white/65 pt-1">
@@ -46,51 +45,13 @@ export default function ContactPage() {
             </p>
           </div>
 
-          <div className="md:col-span-8 space-y-5 text-base sm:text-[17px] leading-[1.65] text-white/95 font-normal">
+          <div className="md:col-span-8 space-y-5 text-base sm:text-[17px] leading-[1.7] text-white/95 font-normal">
             <p>
-              I build web platforms and open-source tools from Nairobi, Kenya, including{" "}
-              <a
-                href="https://shuleniadvantage.co.ke"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline decoration-white/55 underline-offset-4 hover:decoration-white transition-colors"
-              >
-                Shuleni Advantage
-              </a>{" "}
-              and{" "}
-              <a
-                href="https://kaziniadvantage.co.ke"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline decoration-white/55 underline-offset-4 hover:decoration-white transition-colors"
-              >
-                Kazini Advantage
-              </a>
-              .
+              Hey, I&apos;m glad you stopped by. If you have an idea you want to bounce around, something you&apos;re trying to build, or just want to talk tech for a bit, feel free to write to me.
             </p>
 
             <p>
-              You can browse my public repositories and code on{" "}
-              <a
-                href={SITE.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline decoration-white/55 underline-offset-4 hover:decoration-white transition-colors"
-              >
-                GitHub
-              </a>
-              , or explore my selected builds on the{" "}
-              <Link
-                href="/projects"
-                className="underline decoration-white/55 underline-offset-4 hover:decoration-white transition-colors"
-              >
-                Work page
-              </Link>
-              .
-            </p>
-
-            <p>
-              If you&apos;d like to reach out about a project, collaboration, or opportunity, email me directly at{" "}
+              I read every message myself, and I always appreciate a straightforward email. You can reach me directly at{" "}
               <a
                 href={`mailto:${SITE.email}`}
                 className="underline decoration-white/75 underline-offset-4 hover:decoration-white font-medium transition-colors break-all"
@@ -100,6 +61,10 @@ export default function ContactPage() {
               .
             </p>
 
+            <p className="text-white/80 text-sm sm:text-base">
+              I&apos;m in Nairobi right now, so whenever you send something over, I&apos;ll get back to you as soon as I&apos;m at my desk.
+            </p>
+
             <div className="pt-3 flex flex-wrap items-center gap-4 text-sm">
               <button
                 type="button"
@@ -107,7 +72,7 @@ export default function ContactPage() {
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/30 bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer"
               >
                 {copied ? <Check className="size-3.5" /> : <Copy className="size-3.5" />}
-                <span>{copied ? "Email copied" : "Copy email"}</span>
+                <span>{copied ? "Copied to clipboard" : "Copy email"}</span>
               </button>
               <a
                 href={`mailto:${SITE.email}`}
