@@ -63,6 +63,10 @@ export interface ActivityTerrainProps
   title?: string;
   /** Start in the flat, heatmap view. */
   defaultFlat?: boolean;
+  /** Optionally control flat/terrain mode externally (e.g. from scroll). */
+  flat?: boolean;
+  /** Called when the user toggles or flicks between flat and terrain mode. */
+  onFlatChange?: (flat: boolean) => void;
   className?: string;
 }
 
@@ -295,13 +299,15 @@ export default function ActivityTerrain({
   endDate = "2026-10-11",
   title = "Activity",
   defaultFlat = false,
+  flat: controlledFlat,
+  onFlatChange,
   className,
   ...props
 }: ActivityTerrainProps) {
   const cells = useMemo(() => buildCells(data, endDate), [data, endDate]);
   const weeks = (cells.at(-1)?.col ?? 0) + 1;
   const total = useMemo(() => data.reduce((sum, n) => sum + n, 0), [data]);
-  const [flat, setFlat] = useState(defaultFlat);
+  const [flat, setFlat] = useState(controlledFlat ?? defaultFlat);
   const [active, setActive] = useState<Cell | null>(null);
   const [dragging, setDragging] = useState(false);
 
@@ -313,7 +319,7 @@ export default function ActivityTerrain({
     // The intro tilts it up from flat once it's on screen.
     pitch: 0,
     pitchSpeed: 0,
-    pitchTarget: defaultFlat ? 0 : PITCH_TERRAIN,
+    pitchTarget: (controlledFlat ?? defaultFlat) ? 0 : PITCH_TERRAIN,
     bumps: new Float64Array(cells.length),
     bumpSpeeds: new Float64Array(cells.length),
     hovered: -1,
@@ -689,20 +695,34 @@ export default function ActivityTerrain({
     }
   }, [cells, wake]);
 
-  const setView = (
-    nextFlat: boolean,
-    origin?: { col: number; row: number }
-  ) => {
-    const s = sim.current;
-    setFlat(nextFlat);
-    s.origin = origin ?? { col: nextFlat ? weeks : 0, row: 3 };
-    s.pitchTarget = nextFlat ? 0 : PITCH_TERRAIN;
-    s.yawSpeed = 0;
-    if (!nextFlat) {
-      turnIn();
+  const setView = useCallback(
+    (nextFlat: boolean, origin?: { col: number; row: number }, notify = true) => {
+      const s = sim.current;
+      setFlat(nextFlat);
+      if (notify) {
+        onFlatChange?.(nextFlat);
+      }
+      s.origin = origin ?? { col: nextFlat ? weeks : 0, row: 3 };
+      s.pitchTarget = nextFlat ? 0 : PITCH_TERRAIN;
+      s.yawSpeed = 0;
+      if (!nextFlat) {
+        turnIn();
+      }
+      wake();
+    },
+    [onFlatChange, turnIn, wake, weeks]
+  );
+
+  // Sync smoothly when controlledFlat changes (e.g. scroll-linked transition).
+  useEffect(() => {
+    if (controlledFlat === undefined) {
+      return;
     }
-    wake();
-  };
+    const targetPitch = controlledFlat ? 0 : PITCH_TERRAIN;
+    if (Math.abs(sim.current.pitchTarget - targetPitch) > 0.001) {
+      setView(controlledFlat, undefined, false);
+    }
+  }, [controlledFlat, setView]);
 
   const localPoint = (event: PointerEvent) => {
     const rect = canvasRef.current?.getBoundingClientRect();
@@ -812,6 +832,7 @@ export default function ActivityTerrain({
     const projected = s.pitch + s.pitchSpeed * 0.15;
     const nextFlat = projected < PITCH_TERRAIN / 2;
     setFlat(nextFlat);
+    onFlatChange?.(nextFlat);
     s.pitchTarget = nextFlat ? 0 : PITCH_TERRAIN;
     wake();
   };

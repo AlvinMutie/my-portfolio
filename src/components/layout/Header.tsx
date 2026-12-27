@@ -9,7 +9,6 @@ import { SITE } from "@/lib/data";
 const NAV_LINKS = [
   { href: "/projects", label: "Work" },
   { href: "/about", label: "About" },
-  { href: "/uses", label: "Stack" },
   { href: "/contact", label: "Contact" },
 ];
 

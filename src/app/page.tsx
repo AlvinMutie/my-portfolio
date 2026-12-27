@@ -7,7 +7,7 @@ import LiveClock from "@/components/ui/LiveClock";
 import CopyEmailButton from "@/components/ui/CopyEmailButton";
 import ProjectPreview from "@/components/ui/ProjectPreview";
 import GithubActivityTerrain from "@/components/ui/GithubActivityTerrain";
-import { PROJECTS, REAL_STACK, SITE } from "@/lib/data";
+import { PROJECTS, SITE } from "@/lib/data";
 
 export default function HomePage() {
   const featured = PROJECTS.filter((p) => p.featured);
@@ -24,7 +24,7 @@ export default function HomePage() {
             className="md:col-span-8 space-y-3"
           >
             <p className="font-mono text-[11px] uppercase tracking-widest text-[var(--accent)]">
-              {SITE.organization} · {SITE.location}
+              {SITE.location}
             </p>
             <h1 className="editorial-serif text-[3.6rem] sm:text-[5rem] md:text-[6.2rem] leading-[0.94] tracking-[-0.03em]">
               Alvin Mutie{" "}
@@ -46,7 +46,7 @@ export default function HomePage() {
             <div className="flex flex-wrap items-center gap-2.5">
               <Link
                 href="/projects"
-                className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium bg-[var(--espresso)] dark:bg-[#F5F2EB] text-[#FDFCF8] dark:text-[#11100F] hover:bg-[var(--accent)] dark:hover:bg-[var(--accent)] dark:hover:text-[#0B1220] transition-colors"
+                className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium bg-[#1D4ED8] text-white hover:bg-[#1E40AF] transition-colors"
               >
                 <span>View work</span>
                 <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
@@ -145,7 +145,7 @@ export default function HomePage() {
                   </h3>
 
                   <p className="text-sm text-[var(--muted)] leading-relaxed">
-                    <strong className="text-[var(--foreground)] font-medium">{project.title}</strong> — {project.description}
+                    <strong className="text-[var(--foreground)] font-medium">{project.title}:</strong> {project.description}
                   </p>
 
                   <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
@@ -170,7 +170,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ─── LIVE GITHUB ACTIVITY TERRAIN ─── */}
+      {/* ─── LIVE GITHUB ACTIVITY TERRAIN (Auto Flat -> Terrain on scroll) ─── */}
       <section className="max-w-6xl mx-auto px-5 md:px-10 py-14 space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div className="space-y-1.5">
@@ -194,47 +194,14 @@ export default function HomePage() {
         <GithubActivityTerrain />
       </section>
 
-      {/* ─── REAL STACK FROM REPOS ─── */}
-      <section className="max-w-6xl mx-auto px-5 md:px-10 py-16 space-y-8">
-        <div className="space-y-1.5">
-          <p className="font-mono text-[11px] uppercase tracking-widest text-[var(--accent)]">
-            Stack
-          </p>
-          <h2 className="editorial-serif text-4xl sm:text-5xl">
-            Technologies used across my repos
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          {REAL_STACK.map((group) => (
-            <div
-              key={group.title}
-              className="rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] p-6 space-y-4"
-            >
-              <h3 className="font-semibold text-base">{group.title}</h3>
-              <div className="flex flex-wrap gap-1.5">
-                {group.items.map((item) => (
-                  <span
-                    key={item}
-                    className="px-2.5 py-1 rounded-full text-[11px] font-mono bg-[var(--surface)] text-[var(--muted)] border border-[var(--border)]"
-                  >
-                    {item}
-                  </span>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
       {/* ─── INDEX TABLE ─── */}
-      <section className="max-w-6xl mx-auto px-5 md:px-10 pb-24 space-y-6">
+      <section className="max-w-6xl mx-auto px-5 md:px-10 pt-10 pb-24 space-y-6">
         <div className="flex items-end justify-between">
           <p className="font-mono text-[11px] uppercase tracking-widest text-[var(--muted)]">
             Project Directory [0{PROJECTS.length}]
           </p>
           <Link href="/projects" className="font-mono text-[11px] uppercase tracking-wider text-[var(--accent)] hover:underline">
-            Explore all →
+            Explore all &amp; stack →
           </Link>
         </div>
 

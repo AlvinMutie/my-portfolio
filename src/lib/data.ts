@@ -1,4 +1,4 @@
-export type ProjectStatus = "Live" | "GitHub" | "Active";
+export type ProjectStatus = "Shipped" | "GitHub";
 export type ProjectCategory =
   | "All"
   | "Platforms"
@@ -15,7 +15,6 @@ export interface ProjectItem {
   tagline: string;
   description: string;
   category: Exclude<ProjectCategory, "All">;
-  year: string;
   status: ProjectStatus;
   featured: boolean;
   tags: string[];
@@ -38,14 +37,11 @@ export interface ProjectItem {
 export const SITE = {
   name: "Alvin Mutie",
   role: "Software Developer",
-  organization: "Hechlink Ventures",
   location: "Nairobi, Kenya",
   timezone: "Africa/Nairobi",
-  // Existing repo contact email; update if you prefer another
-  email: "alvinmutie.dev@gmail.com",
+  email: "mutiealvin0@gmail.com",
   github: "https://github.com/AlvinMutie",
   githubUsername: "AlvinMutie",
-  // Add your real LinkedIn URL here when ready
   linkedin: "",
   bio: "Tech enthusiastic with the aim of learning more and developing problem solving tools and products in the tech world.",
 };
@@ -56,12 +52,11 @@ export const PROJECTS: ProjectItem[] = [
     number: "01",
     title: "Shuleni Advantage",
     outcome: "Security-first school management & campus administration",
-    tagline: "Digital platform built for Kenyan institutions via Hechlink Ventures",
+    tagline: "Digital platform built for Kenyan institutions",
     description:
       "A cloud-based school management and campus administration platform built for Kenyan institutions. Features QR-backed student and staff ID cards, real-time gate security checks, automated attendance logging, fee management, and companion mobile apps for administrators and guards.",
     category: "Platforms",
-    year: "Live",
-    status: "Live",
+    status: "Shipped",
     featured: true,
     tags: ["School Management", "QR ID Cards", "Gate Security", "Attendance", "Fees"],
     accentBg: "bg-[#E8F0FE] dark:bg-[#1A2438]",
@@ -80,12 +75,11 @@ export const PROJECTS: ProjectItem[] = [
     number: "02",
     title: "Kazini Advantage",
     outcome: "Hardware-free staff attendance & workforce management",
-    tagline: "Verified QR + GPS geofence attendance built by Hechlink Ventures",
+    tagline: "Verified QR + GPS geofence attendance platform",
     description:
-      "A digital staff attendance and workforce management platform for organizations in Kenya. Replaces paper registers and biometric terminals using printable branch QR posters, strict 5–40m GPS geofencing, device-binding anti-proxy checks, multi-branch controls, and payroll-ready PDF/CSV exports.",
+      "A digital staff attendance and workforce management platform for organizations in Kenya. Replaces paper registers and biometric terminals using printable branch QR posters, strict 5-40m GPS geofencing, device-binding anti-proxy checks, multi-branch controls, and payroll-ready PDF/CSV exports.",
     category: "Platforms",
-    year: "Live",
-    status: "Live",
+    status: "Shipped",
     featured: true,
     tags: ["Workforce", "QR + GPS", "Geofencing", "Multi-Branch", "Payroll Exports"],
     accentBg: "bg-[#E6F4EE] dark:bg-[#14261F]",
@@ -93,7 +87,7 @@ export const PROJECTS: ProjectItem[] = [
     previewType: "kazini",
     liveUrl: "https://kaziniadvantage.co.ke",
     highlights: [
-      "Anti-proxy check-ins combining branch QR posters, 5–40m GPS geofence, and device binding",
+      "Anti-proxy check-ins combining branch QR posters, 5-40m GPS geofence, and device binding",
       "Multi-branch operations with separate coordinates and admin controls",
       "Built-in Kenyan national holiday, leave/sick-day, and Islamic holiday tracking",
       "Real-time daily registers, audit logs, and payroll-ready PDF/CSV exports",
@@ -108,7 +102,6 @@ export const PROJECTS: ProjectItem[] = [
     description:
       "A full-stack network monitoring and device management dashboard engineered for modern home networks and GPON Optical Network Terminals (such as Huawei HG8145V6). Uses passive discovery and multi-signal fingerprinting (mDNS, IP TTL, port probes, IEEE OUI lookups) so you know every connected device.",
     category: "Systems",
-    year: "2026",
     status: "GitHub",
     featured: true,
     tags: ["React 19", "TypeScript", "Vite", "Tailwind", "Networking"],
@@ -131,7 +124,6 @@ export const PROJECTS: ProjectItem[] = [
     description:
       "An intelligent student performance tracking platform using a Random Forest ML model (91.7% accuracy on real student data) to identify at-risk students early and enable timely interventions through role-based dashboards.",
     category: "AI / ML",
-    year: "2026",
     status: "GitHub",
     featured: false,
     tags: ["Python", "Flask 3", "PostgreSQL", "scikit-learn", "React 18"],
@@ -154,7 +146,6 @@ export const PROJECTS: ProjectItem[] = [
     description:
       "A mobile application built with React Native and Expo to monitor, manage, and interact with portable Wi-Fi (MiFi) hotspot devices over local networks, implementing an Adapter Pattern architecture starting with Huawei HiLink.",
     category: "Mobile",
-    year: "2026",
     status: "GitHub",
     featured: false,
     tags: ["React Native", "Expo", "JavaScript", "Adapter Pattern", "HiLink"],
@@ -177,7 +168,6 @@ export const PROJECTS: ProjectItem[] = [
     description:
       "A clinical operating system designed to standardize neonatal care with weight-indexed medication dosing math, immutable audit trails, standardized SBAR shift handovers, and integrated clinical learning pathways.",
     category: "Full Stack",
-    year: "2026",
     status: "GitHub",
     featured: false,
     tags: ["Laravel 11", "React 18", "TypeScript", "Tailwind 4", "Framer Motion"],
@@ -198,9 +188,8 @@ export const PROJECTS: ProjectItem[] = [
     outcome: "Coordinated academic, skills & career OS for students",
     tagline: "Full-stack personal productivity platform for JKUAT SODeL students",
     description:
-      "An integrated personal operating system combining academics, technical skills development, career growth, and job applications — featuring an adaptive scheduling engine, distinction tracker, and a Chrome extension for JKUAT SODeL integration.",
+      "An integrated personal operating system combining academics, technical skills development, career growth, and job applications. Features an adaptive scheduling engine, distinction tracker, and a Chrome extension for JKUAT SODeL integration.",
     category: "Full Stack",
-    year: "2026",
     status: "GitHub",
     featured: false,
     tags: ["Python", "Flask 3", "React 19", "TypeScript", "Chrome Extension"],
@@ -223,7 +212,6 @@ export const PROJECTS: ProjectItem[] = [
     description:
       "A physical inventory management system and mobile-first online catalog for small children's clothing businesses. Tracks single-piece stock per size and colour and replaces complex carts with a 1-click pre-filled WhatsApp order link in KSh.",
     category: "Full Stack",
-    year: "2026",
     status: "GitHub",
     featured: false,
     tags: ["JavaScript", "Inventory", "WhatsApp Commerce", "Admin Panel"],
@@ -232,25 +220,46 @@ export const PROJECTS: ProjectItem[] = [
     previewType: "inventory",
     githubUrl: "https://github.com/AlvinMutie/Inventory_syst",
     highlights: [
-      "Tracks single-piece stock per size (2–3 through 11–12) and colour to stop overselling",
+      "Tracks single-piece stock per size (2-3 through 11-12) and colour to stop overselling",
       "1-click WhatsApp order links pre-filled with product, size, colour, KSh price & SKU",
       "Mobile-friendly admin panel protected behind keyboard shortcut access (Ctrl+Shift+M)",
     ],
   },
 ];
 
-// Tech stack derived strictly from Alvin's real repositories
-export const REAL_STACK = [
-  {
-    title: "Frontend & Mobile",
-    items: ["TypeScript", "React 18 / 19", "Next.js", "Vite", "Tailwind CSS", "React Native / Expo", "Framer Motion"],
-  },
-  {
-    title: "Backend & Data",
-    items: ["Python", "Flask 3", "Laravel 11 (PHP)", "PostgreSQL", "SQLite", "SQLAlchemy", "REST APIs"],
-  },
-  {
-    title: "AI, Networking & Tooling",
-    items: ["scikit-learn", "pandas / numpy", "QR + GPS Geofencing", "mDNS / OUI Fingerprinting", "Chrome Extensions", "Git & GitHub Actions"],
-  },
+export interface StackItem {
+  id: string;
+  name: string;
+  color: string;
+  group: "Frontend & Mobile" | "Backend & Data" | "AI, Networking & Tooling";
+}
+
+export const STACK_ITEMS: StackItem[] = [
+  // Frontend & Mobile
+  { id: "typescript", name: "TypeScript", color: "#3178C6", group: "Frontend & Mobile" },
+  { id: "javascript", name: "JavaScript", color: "#D4A017", group: "Frontend & Mobile" },
+  { id: "react", name: "React 18 / 19", color: "#0284C7", group: "Frontend & Mobile" },
+  { id: "nextjs", name: "Next.js", color: "#1C1917", group: "Frontend & Mobile" },
+  { id: "vite", name: "Vite", color: "#646CFF", group: "Frontend & Mobile" },
+  { id: "tailwind", name: "Tailwind CSS", color: "#06B6D4", group: "Frontend & Mobile" },
+  { id: "reactnative", name: "React Native / Expo", color: "#4F46E5", group: "Frontend & Mobile" },
+  { id: "html", name: "HTML5", color: "#E34F26", group: "Frontend & Mobile" },
+  { id: "framer", name: "Framer Motion", color: "#9333EA", group: "Frontend & Mobile" },
+
+  // Backend & Data
+  { id: "python", name: "Python", color: "#2563EB", group: "Backend & Data" },
+  { id: "flask", name: "Flask 3", color: "#334155", group: "Backend & Data" },
+  { id: "laravel", name: "Laravel 11 (PHP)", color: "#FF2D20", group: "Backend & Data" },
+  { id: "postgresql", name: "PostgreSQL", color: "#336791", group: "Backend & Data" },
+  { id: "sqlite", name: "SQLite", color: "#0F766E", group: "Backend & Data" },
+  { id: "sqlalchemy", name: "SQLAlchemy", color: "#B91C1C", group: "Backend & Data" },
+  { id: "rest", name: "REST APIs", color: "#1D4ED8", group: "Backend & Data" },
+
+  // AI, Networking & Tooling
+  { id: "sklearn", name: "scikit-learn", color: "#EA580C", group: "AI, Networking & Tooling" },
+  { id: "pandas", name: "pandas / NumPy", color: "#1E3A8A", group: "AI, Networking & Tooling" },
+  { id: "git", name: "Git & GitHub", color: "#F05032", group: "AI, Networking & Tooling" },
+  { id: "actions", name: "GitHub Actions", color: "#2088FF", group: "AI, Networking & Tooling" },
+  { id: "chrome", name: "Chrome Extensions", color: "#15803D", group: "AI, Networking & Tooling" },
+  { id: "network", name: "mDNS / OUI Networking", color: "#4338CA", group: "AI, Networking & Tooling" },
 ];

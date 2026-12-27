@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { REAL_STACK, SITE } from "@/lib/data";
+import { SITE } from "@/lib/data";
 import GithubActivityTerrain from "@/components/ui/GithubActivityTerrain";
 import LiveClock from "@/components/ui/LiveClock";
 
@@ -18,7 +18,6 @@ export default function AboutPage() {
             {SITE.name}.
           </h1>
           <div className="pt-2 space-y-1 font-mono text-xs text-[var(--muted)]">
-            <p>{SITE.organization}</p>
             <p>{SITE.location}</p>
             <p className="text-[var(--foreground)]"><LiveClock timezone={SITE.timezone} /></p>
           </div>
@@ -29,7 +28,7 @@ export default function AboutPage() {
             {SITE.bio}
           </p>
           <p>
-            Through <strong className="text-[var(--foreground)] font-medium">{SITE.organization}</strong>, I build cloud-based operational platforms for Kenyan institutions and businesses — including{" "}
+            I build cloud-based operational platforms and open-source developer tools, including{" "}
             <a
               href="https://shuleniadvantage.co.ke"
               target="_blank"
@@ -62,43 +61,16 @@ export default function AboutPage() {
               href="/projects"
               className="inline-flex items-center gap-1 text-[var(--foreground)] hover:text-[var(--accent)]"
             >
-              View projects <ArrowRight className="size-3.5" />
+              View work &amp; stack <ArrowRight className="size-3.5" />
             </Link>
           </div>
-        </div>
-      </section>
-
-      {/* Real Stack */}
-      <section className="space-y-6">
-        <p className="font-mono text-[11px] uppercase tracking-widest text-[var(--muted)]">
-          Stack From My Repositories
-        </p>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          {REAL_STACK.map((group) => (
-            <div
-              key={group.title}
-              className="rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] p-6 space-y-4"
-            >
-              <h2 className="font-semibold">{group.title}</h2>
-              <div className="flex flex-wrap gap-1.5">
-                {group.items.map((item) => (
-                  <span
-                    key={item}
-                    className="px-2.5 py-0.5 rounded-full text-[10px] font-mono bg-[var(--surface)] border border-[var(--border)] text-[var(--muted)]"
-                  >
-                    {item}
-                  </span>
-                ))}
-              </div>
-            </div>
-          ))}
         </div>
       </section>
 
       {/* Live Activity Terrain */}
       <section className="space-y-5">
         <p className="font-mono text-[11px] uppercase tracking-widest text-[var(--muted)]">
-          GitHub Contribution Terrain
+          Contributions over the last 6 months
         </p>
         <GithubActivityTerrain />
       </section>

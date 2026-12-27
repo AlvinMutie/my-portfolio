@@ -1,160 +1,146 @@
 "use client";
 
-import { useMemo, useState } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { ArrowUpRight, Search } from "lucide-react";
+import { ArrowUpRight, Github, Globe } from "lucide-react";
 import ProjectPreview from "@/components/ui/ProjectPreview";
-import { PROJECTS, type ProjectCategory } from "@/lib/data";
+import StackIconGrid from "@/components/ui/StackIconGrid";
+import { PROJECTS, type ProjectItem } from "@/lib/data";
 
-const CATEGORIES: ProjectCategory[] = [
-  "All",
-  "Platforms",
-  "Full Stack",
-  "AI / ML",
-  "Mobile",
-  "Systems",
-];
+function GalleryBanner({ project }: { project: ProjectItem }) {
+  return (
+    <article className="group space-y-4">
+      <Link
+        href={`/projects/${project.slug}`}
+        className="block rounded-3xl overflow-hidden border border-[var(--border)] transition-all duration-500 hover:border-[var(--border-strong)] hover:-translate-y-1 hover:shadow-lg"
+      >
+        <div className="h-[260px] sm:h-[340px] md:h-[400px] w-full">
+          <ProjectPreview
+            project={project}
+            className="rounded-none border-0 p-7 sm:p-10"
+          />
+        </div>
+      </Link>
+
+      {/* Linda Jolly style metadata bar: crisp uppercase title left, muted discipline line & quick link right */}
+      <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 px-1">
+        <div className="space-y-1">
+          <Link
+            href={`/projects/${project.slug}`}
+            className="inline-flex items-center gap-2 font-sans text-sm sm:text-base font-semibold uppercase tracking-wide text-[var(--foreground)] group-hover:text-[var(--accent)] transition-colors"
+          >
+            <span>{project.title}</span>
+            <ArrowUpRight className="size-4 opacity-50 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100" />
+          </Link>
+          <p className="text-sm text-[var(--muted)]">
+            {project.outcome} · {project.category}
+          </p>
+        </div>
+
+        <div className="flex items-center gap-4 shrink-0 font-mono text-[11px] uppercase tracking-wider">
+          {project.liveUrl && (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-[var(--accent)] hover:underline underline-offset-4"
+            >
+              <Globe className="size-3.5" />
+              Live
+            </a>
+          )}
+          {project.githubUrl && (
+            <a
+              href={project.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-[var(--muted)] hover:text-[var(--foreground)] transition-colors"
+            >
+              <Github className="size-3.5" />
+              Repo
+            </a>
+          )}
+        </div>
+      </div>
+    </article>
+  );
+}
 
 export default function ProjectsPage() {
-  const [category, setCategory] = useState<ProjectCategory>("All");
-  const [query, setQuery] = useState("");
-
-  const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return PROJECTS.filter((p) => {
-      const catOk = category === "All" || p.category === category;
-      const qOk =
-        !q ||
-        p.title.toLowerCase().includes(q) ||
-        p.outcome.toLowerCase().includes(q) ||
-        p.tags.some((t) => t.toLowerCase().includes(q));
-      return catOk && qOk;
-    });
-  }, [category, query]);
+  const shipped = PROJECTS.filter((p) => p.status === "Shipped");
+  const githubRepos = PROJECTS.filter((p) => p.status === "GitHub");
 
   return (
-    <main className="max-w-6xl mx-auto w-full px-5 md:px-10 py-14 md:py-20 space-y-14">
-      <div className="space-y-4 max-w-2xl">
+    <main className="max-w-5xl mx-auto w-full px-5 md:px-10 py-14 md:py-20 space-y-24">
+      {/* Gallery Header */}
+      <header className="space-y-4 max-w-2xl">
         <p className="font-mono text-[11px] uppercase tracking-widest text-[var(--accent)]">
           Selected Work [0{PROJECTS.length}]
         </p>
-        <h1 className="editorial-serif text-5xl sm:text-6xl leading-[0.98]">
-          Real products &amp; open-source repos.
+        <h1 className="editorial-serif text-5xl sm:text-6xl md:text-7xl leading-[0.96]">
+          Shipped products &amp; GitHub builds.
         </h1>
         <p className="text-sm sm:text-base text-[var(--muted)] leading-relaxed">
-          Platforms built through Hechlink Ventures alongside public repositories from GitHub.
+          Split between live products in production and public repositories on GitHub.
         </p>
-      </div>
+      </header>
 
-      {/* Filters + Search */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div className="flex flex-wrap gap-1.5">
-          {CATEGORIES.map((cat) => {
-            const active = category === cat;
-            return (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => setCategory(cat)}
-                className={`relative px-3.5 py-1.5 rounded-full text-xs font-mono uppercase tracking-wider border transition-colors cursor-pointer ${
-                  active
-                    ? "border-[var(--accent)] text-[var(--accent-foreground)]"
-                    : "border-[var(--border)] text-[var(--muted)] hover:border-[var(--border-strong)] hover:text-[var(--foreground)]"
-                }`}
-              >
-                {active && (
-                  <motion.span
-                    layoutId="projectFilterPill"
-                    transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                    className="absolute inset-0 rounded-full bg-[var(--accent)]"
-                  />
-                )}
-                <span className="relative z-10">{cat}</span>
-              </button>
-            );
-          })}
-        </div>
-
-        <div className="relative w-full md:w-64">
-          <Search className="size-3.5 text-[var(--muted)] absolute left-3.5 top-1/2 -translate-y-1/2" />
-          <input
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Filter projects..."
-            className="w-full h-9 pl-9 pr-3.5 rounded-full border border-[var(--border)] bg-[var(--surface-elevated)] text-xs font-mono outline-none focus:border-[var(--accent)] transition-colors"
-          />
-        </div>
-      </div>
-
-      {/* Visual Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {filtered.map((project) => (
-          <div
-            key={project.slug}
-            className="group rounded-3xl border border-[var(--border)] bg-[var(--surface-elevated)] p-5 flex flex-col justify-between space-y-5 hover:border-[var(--border-strong)] transition-all"
-          >
-            <div className="space-y-4">
-              <Link href={`/projects/${project.slug}`} className="block h-52">
-                <ProjectPreview project={project} />
-              </Link>
-              <div className="flex items-center justify-between text-[11px] font-mono">
-                <span className="text-[var(--accent)] font-semibold">
-                  {project.number} · {project.category}
-                </span>
-                <span className="px-2.5 py-0.5 rounded-full border border-[var(--border)] bg-[var(--surface)] text-[10px] uppercase">
-                  {project.status}
-                </span>
-              </div>
-              <h2 className="editorial-serif text-3xl leading-[1.08]">
-                {project.outcome}
-              </h2>
-              <p className="text-sm text-[var(--muted)]">
-                <strong className="text-[var(--foreground)] font-medium">{project.title}</strong> — {project.tagline}
-              </p>
-            </div>
-
-            <div className="pt-4 border-t border-[var(--border)] flex items-center justify-between gap-3">
-              <div className="flex flex-wrap gap-1.5">
-                {project.tags.slice(0, 3).map((tag) => (
-                  <span key={tag} className="px-2 py-0.5 rounded-full text-[10px] font-mono bg-[var(--surface)] text-[var(--muted)]">
-                    {tag}
-                  </span>
-                ))}
-              </div>
-              <Link
-                href={`/projects/${project.slug}`}
-                className="inline-flex items-center gap-1 font-mono text-xs uppercase tracking-wider text-[var(--accent)] shrink-0"
-              >
-                Open <ArrowUpRight className="size-3.5" />
-              </Link>
-            </div>
+      {/* ─── SECTION 1: SHIPPED ─── */}
+      <section className="space-y-12">
+        <div className="flex items-end justify-between border-b border-[var(--border)] pb-4">
+          <div className="space-y-1">
+            <p className="font-mono text-[11px] uppercase tracking-widest text-[var(--accent)]">
+              01 / Live in Production
+            </p>
+            <h2 className="editorial-serif text-3xl sm:text-4xl">Shipped</h2>
           </div>
-        ))}
-      </div>
+          <span className="font-mono text-xs text-[var(--muted)]">
+            0{shipped.length} projects
+          </span>
+        </div>
 
-      {/* Index Table */}
-      <section className="pt-6 space-y-4">
-        <p className="font-mono text-[11px] uppercase tracking-widest text-[var(--muted)]">
-          Quick Directory [0{PROJECTS.length}]
-        </p>
-        <div className="border-t border-[var(--border)] divide-y divide-[var(--border)]">
-          {PROJECTS.map((project) => (
-            <Link
-              key={project.slug}
-              href={`/projects/${project.slug}`}
-              className="group flex flex-col sm:flex-row sm:items-center justify-between gap-2 py-4 px-2 hover:bg-[var(--accent)] hover:text-[var(--accent-foreground)] transition-colors duration-150"
-            >
-              <span className="flex items-center gap-3 font-mono text-xs uppercase tracking-wider font-semibold">
-                <ArrowUpRight className="size-3.5" />
-                <span className="group-hover:underline underline-offset-4">{project.title}</span>
-              </span>
-              <span className="font-mono text-[11px] uppercase tracking-wider opacity-75">
-                {project.tags.slice(0, 3).join(", ")} · {project.status}
-              </span>
-            </Link>
+        <div className="space-y-16">
+          {shipped.map((project) => (
+            <GalleryBanner key={project.slug} project={project} />
           ))}
         </div>
+      </section>
+
+      {/* ─── SECTION 2: ON GITHUB ─── */}
+      <section className="space-y-12">
+        <div className="flex items-end justify-between border-b border-[var(--border)] pb-4">
+          <div className="space-y-1">
+            <p className="font-mono text-[11px] uppercase tracking-widest text-[var(--accent)]">
+              02 / Open Source &amp; Experiments
+            </p>
+            <h2 className="editorial-serif text-3xl sm:text-4xl">On GitHub</h2>
+          </div>
+          <span className="font-mono text-xs text-[var(--muted)]">
+            0{githubRepos.length} repositories
+          </span>
+        </div>
+
+        <div className="space-y-16">
+          {githubRepos.map((project) => (
+            <GalleryBanner key={project.slug} project={project} />
+          ))}
+        </div>
+      </section>
+
+      {/* ─── SECTION 3: STACK & LANGUAGES (Icon hover expand) ─── */}
+      <section id="stack" className="pt-8 space-y-10 border-t border-[var(--border)]">
+        <div className="space-y-2 max-w-2xl">
+          <p className="font-mono text-[11px] uppercase tracking-widest text-[var(--accent)]">
+            03 / Technologies
+          </p>
+          <h2 className="editorial-serif text-4xl sm:text-5xl">
+            Stack &amp; languages
+          </h2>
+          <p className="text-sm text-[var(--muted)]">
+            Hover any icon to reveal the full name. Derived strictly from my public repositories.
+          </p>
+        </div>
+
+        <StackIconGrid />
       </section>
     </main>
   );

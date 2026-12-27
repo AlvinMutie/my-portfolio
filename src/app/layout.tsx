@@ -24,11 +24,11 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Alvin Mutie — Full Stack Software Engineer",
-    template: "%s — Alvin Mutie",
+    default: "Alvin Mutie | Software Developer",
+    template: "%s | Alvin Mutie",
   },
   description:
-    "Warm editorial portfolio of Alvin Mutie — full stack software engineer building thoughtful web products, AI workflows, and tactile interfaces.",
+    "Portfolio of Alvin Mutie. Problem-solving tools, web platforms, and open-source software built from Nairobi, Kenya.",
 };
 
 export default function RootLayout({

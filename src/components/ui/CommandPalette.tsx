@@ -8,7 +8,6 @@ import {
   Home,
   FolderOpen,
   User,
-  Wrench,
   Mail,
   SunMoon,
   Copy,
@@ -49,7 +48,6 @@ export default function CommandPalette() {
       { id: "home", label: "Home", hint: "Overview", group: "Pages", icon: <Home className="size-4" />, run: () => router.push("/") },
       { id: "projects", label: "Work", hint: "Real projects", group: "Pages", icon: <FolderOpen className="size-4" />, run: () => router.push("/projects") },
       { id: "about", label: "About", hint: "Profile & GitHub", group: "Pages", icon: <User className="size-4" />, run: () => router.push("/about") },
-      { id: "uses", label: "Stack", hint: "Languages & tools", group: "Pages", icon: <Wrench className="size-4" />, run: () => router.push("/uses") },
       { id: "contact", label: "Contact", hint: "Get in touch", group: "Pages", icon: <Mail className="size-4" />, run: () => router.push("/contact") },
       ...PROJECTS.map((p) => ({
         id: `proj-${p.slug}`,

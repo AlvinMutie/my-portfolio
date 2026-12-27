@@ -55,7 +55,7 @@ export default async function ProjectDetailPage({
           {project.outcome}
         </h1>
         <p className="text-base text-[var(--muted)] leading-relaxed max-w-2xl">
-          <strong className="text-[var(--foreground)] font-semibold">{project.title}</strong> — {project.description}
+          <strong className="text-[var(--foreground)] font-semibold">{project.title}:</strong> {project.description}
         </p>
 
         <div className="flex flex-wrap gap-3 pt-2">
@@ -121,7 +121,7 @@ export default async function ProjectDetailPage({
             Next Project
           </p>
           <p className="editorial-serif text-3xl sm:text-4xl group-hover:text-[var(--accent)] transition-colors">
-            {next.title} — <span className="italic">{next.category}</span>
+            {next.title} <span className="italic text-[var(--muted)]">({next.category})</span>
           </p>
         </div>
         <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider px-5 py-2.5 rounded-full border border-[var(--border-strong)] group-hover:bg-[var(--accent)] group-hover:text-[var(--accent-foreground)] group-hover:border-[var(--accent)] transition-colors w-fit">
