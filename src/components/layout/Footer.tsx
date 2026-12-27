@@ -99,14 +99,17 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Bottom Bar: copyright + location left, compact ASCII cheetah nestled bottom right */}
-        <div className="pt-5 border-t border-[#0F172A]/12 dark:border-white/10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div className="space-y-1 text-xs font-mono text-[#334155]/85 dark:text-slate-300">
-            <p>© {new Date().getFullYear()} {SITE.name}. All rights reserved.</p>
-            <p className="text-[11px] opacity-75">{SITE.role} · {SITE.location}</p>
-          </div>
+        {/* Bottom Bar: centered copyright with compact ASCII cheetah at bottom right */}
+        <div className="relative pt-5 border-t border-[#0F172A]/12 dark:border-white/10 grid grid-cols-1 sm:grid-cols-3 items-end gap-4">
+          <p className="hidden sm:block text-[11px] font-mono text-[#334155]/75 dark:text-slate-400">
+            {SITE.role} · {SITE.location}
+          </p>
 
-          <div className="self-end sm:self-auto shrink-0">
+          <p className="text-center text-xs font-mono text-[#334155]/90 dark:text-slate-200 pb-0 sm:pb-1">
+            © {new Date().getFullYear()} {SITE.name}. All rights reserved.
+          </p>
+
+          <div className="justify-self-center sm:justify-self-end shrink-0">
             <AsciiVideo
               src={`${BASE_PATH}/cheetahfooter.mp4`}
               cols={64}

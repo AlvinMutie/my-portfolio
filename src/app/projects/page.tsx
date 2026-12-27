@@ -1,7 +1,7 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { ArrowUpRight, Github, Globe, X, CheckCircle2, Play } from "lucide-react";
+import { useState, useEffect, useRef } from "react";
+import { ArrowUpRight, Github, Globe, X, CheckCircle2 } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import type { DeckCard } from "@/components/kokonutui/card-stack";
 import ProjectPreview from "@/components/ui/ProjectPreview";
@@ -15,9 +15,9 @@ const SHIPPED_POSTERS: Record<string, string> = {
   "kazini-advantage": `${BASE_PATH}/previews/kazini.png`,
 };
 
-/** Clean, glitch-free preview card for shipped sites.
- *  Renders inactive (crisp poster) while scrolling so the GPU never jitters,
- *  and lets visitors optionally toggle the live iframe on demand. */
+/** Always-live preview card for shipped websites, isolated onto its own
+ *  GPU compositor layer with pointer-events disabled on the iframe so
+ *  scrolling past it stays silky smooth with zero wheel trapping or flicker. */
 function LiveSiteOverview({
   project,
   onOpenDetails,
@@ -25,74 +25,92 @@ function LiveSiteOverview({
   project: ProjectItem;
   onOpenDetails: (p: ProjectItem) => void;
 }) {
-  const [liveActive, setLiveActive] = useState(false);
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const [shouldMount, setShouldMount] = useState(false);
+  const [loaded, setLoaded] = useState(false);
   const poster = SHIPPED_POSTERS[project.slug];
+
+  // Mount iframe once near the viewport and keep it mounted to avoid reloads/flicker
+  useEffect(() => {
+    const el = wrapperRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setShouldMount(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "400px 0px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   return (
     <article className="group space-y-4">
-      <div className="relative rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--surface-elevated)] transition-all duration-300 hover:border-[var(--accent)] hover:shadow-lg">
-        {/* Clean Minimal Browser Bar */}
-        <div className="flex items-center justify-between gap-3 px-4 py-2.5 border-b border-[var(--border)] bg-[var(--surface)]/70 text-[11px] font-mono text-[var(--muted)]">
+      <div
+        ref={wrapperRef}
+        role="button"
+        tabIndex={0}
+        onClick={() => onOpenDetails(project)}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            onOpenDetails(project);
+          }
+        }}
+        className="relative rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--surface-elevated)] transition-colors duration-300 hover:border-[var(--accent)] hover:shadow-lg cursor-pointer"
+        style={{ contain: "layout paint style", isolation: "isolate" }}
+      >
+        {/* Minimal URL Bar */}
+        <div className="flex items-center justify-between gap-3 px-4 py-2.5 border-b border-[var(--border)] bg-[var(--surface)]/80 text-[11px] font-mono text-[var(--muted)]">
           <span className="truncate opacity-85">
             {project.liveUrl?.replace(/^https?:\/\//, "")}
           </span>
-
-          <div className="flex items-center gap-3 shrink-0">
-            {project.liveUrl && (
-              <button
-                type="button"
-                onClick={() => setLiveActive((v) => !v)}
-                className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full border border-[var(--border)] bg-[var(--surface-elevated)] text-[var(--foreground)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors cursor-pointer"
-              >
-                <Play className={`size-2.5 ${liveActive ? "text-emerald-600" : ""}`} />
-                <span>{liveActive ? "Static View" : "Load Live"}</span>
-              </button>
-            )}
-          </div>
+          <span className="inline-flex items-center gap-1.5 shrink-0 text-[10px] uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+            <span className="size-1.5 rounded-full bg-emerald-500 animate-pulse" />
+            Live
+          </span>
         </div>
 
-        {/* Viewport: smooth inactive poster by default, interactive live iframe only on click */}
-        <div className="relative w-full h-[240px] sm:h-[320px] md:h-[400px] overflow-hidden bg-[#FDFCF8] dark:bg-[#171615]">
-          {liveActive && project.liveUrl ? (
+        {/* GPU-isolated live iframe viewport (smooth scroll passthrough) */}
+        <div
+          className="relative w-full h-[240px] sm:h-[320px] md:h-[400px] overflow-hidden bg-[#FDFCF8] dark:bg-[#171615]"
+          style={{ transform: "translateZ(0)", willChange: "transform" }}
+        >
+          {/* Clean poster shown immediately underneath while iframe initializes */}
+          {poster && !loaded && (
+            <img
+              src={poster}
+              alt={`${project.title} preview`}
+              className="absolute inset-0 w-full h-full object-cover object-top"
+            />
+          )}
+
+          {shouldMount && project.liveUrl && (
             <iframe
               src={project.liveUrl}
               title={`Live view of ${project.title}`}
-              sandbox="allow-scripts allow-same-origin allow-forms"
-              className="w-full h-full border-0 bg-white"
+              loading="lazy"
+              tabIndex={-1}
+              sandbox="allow-scripts allow-same-origin"
+              onLoad={() => setLoaded(true)}
+              className="absolute top-0 left-0 w-[160%] h-[160%] border-0 bg-white pointer-events-none select-none transition-opacity duration-300"
+              style={{
+                transform: "scale(0.625) translateZ(0)",
+                transformOrigin: "top left",
+                opacity: loaded ? 1 : 0,
+              }}
             />
-          ) : (
-            <button
-              type="button"
-              onClick={() => onOpenDetails(project)}
-              className="relative w-full h-full block text-left cursor-pointer"
-              aria-label={`Open overview for ${project.title}`}
-            >
-              {poster ? (
-                <img
-                  src={poster}
-                  alt={`${project.title} preview`}
-                  loading="lazy"
-                  className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.015]"
-                />
-              ) : (
-                <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center space-y-2 bg-[#F8F7F4] dark:bg-[#1A1816]">
-                  <p className="text-lg font-semibold text-[var(--foreground)]">
-                    {project.title}
-                  </p>
-                  <p className="text-sm text-[var(--muted)] max-w-md">
-                    {project.outcome}
-                  </p>
-                </div>
-              )}
-
-              {/* Subtle bottom scrim only on hover */}
-              <div className="absolute inset-0 flex items-end justify-end p-4 bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-200">
-                <span className="px-4 py-2 rounded-full bg-[#1C1917]/90 text-white font-mono text-[11px] uppercase tracking-wider shadow-sm">
-                  View overview &amp; stack
-                </span>
-              </div>
-            </button>
           )}
+
+          {/* Subtle hover overlay */}
+          <div className="pointer-events-none absolute inset-0 z-10 flex items-end justify-end p-4 bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+            <span className="px-4 py-2 rounded-full bg-[#1C1917]/90 text-white font-mono text-[11px] uppercase tracking-wider shadow-sm">
+              View overview &amp; stack
+            </span>
+          </div>
         </div>
       </div>
 
