@@ -61,10 +61,6 @@ export default function ContactPage() {
               .
             </p>
 
-            <p className="text-white/80 text-sm sm:text-base">
-              I&apos;m in Nairobi right now, so whenever you send something over, I&apos;ll get back to you as soon as I&apos;m at my desk.
-            </p>
-
             <div className="pt-3 flex flex-wrap items-center gap-4 text-sm">
               <button
                 type="button"

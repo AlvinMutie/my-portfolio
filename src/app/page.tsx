@@ -11,7 +11,7 @@ export default function HomePage() {
   return (
     <main className="flex-1 w-full flex flex-col justify-center">
       {/* ─── HERO ONLY ─── */}
-      <section className="max-w-6xl mx-auto w-full px-4 sm:px-6 md:px-10 py-16 sm:py-24 md:py-28 space-y-12 overflow-x-clip">
+      <section className="max-w-6xl mx-auto w-full px-4 sm:px-6 md:px-10 py-16 sm:py-24 md:py-28 space-y-10 overflow-x-clip">
         <div className="space-y-6">
           <motion.p
             initial={{ opacity: 0, y: 12 }}
@@ -19,7 +19,7 @@ export default function HomePage() {
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
             className="font-mono text-[11px] uppercase tracking-widest text-[var(--accent)]"
           >
-            {SITE.location}
+            Hey, I&apos;m based in {SITE.location}
           </motion.p>
 
           {/* Interactive KokonutUI PluckedText on Alvin Mutie */}
@@ -35,8 +35,8 @@ export default function HomePage() {
               strum={true}
               className="w-full justify-start editorial-serif text-[clamp(2.8rem,9vw,6.8rem)] leading-none text-[var(--foreground)]"
             />
-            <p className="editorial-serif italic text-[clamp(1.6rem,4.4vw,3.4rem)] leading-[1.08] text-[var(--muted)]">
-              builds problem-solving tools.
+            <p className="editorial-serif italic text-[clamp(1.55rem,4.2vw,3.1rem)] leading-[1.1] text-[var(--muted)]">
+              I like building software that actually helps.
             </p>
           </motion.div>
 
@@ -46,7 +46,7 @@ export default function HomePage() {
             transition={{ duration: 0.7, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
             className="text-sm sm:text-base text-[var(--muted)] max-w-xl leading-relaxed"
           >
-            {SITE.bio}
+            I&apos;m a developer who enjoys figuring out how things work and turning rough ideas into tools people can use every day. Feel free to look around.
           </motion.p>
 
           <motion.div
@@ -59,19 +59,19 @@ export default function HomePage() {
               href="/projects"
               className="group inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-medium bg-[#1D4ED8] text-white hover:bg-[#1E40AF] transition-colors"
             >
-              <span>View work</span>
+              <span>See what I&apos;ve built</span>
               <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
             </Link>
             <Link
               href="/contact"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-medium border border-[var(--border-strong)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
             >
-              Contact
+              Say hello
             </Link>
           </motion.div>
         </div>
 
-        {/* Minimal Inline Metadata Bar (no duplicate email here; email lives in Footer) */}
+        {/* Minimal Inline Metadata Bar */}
         <div className="border-y border-[var(--border)] py-3.5 flex flex-wrap items-center justify-between gap-3 text-[11px] font-mono uppercase tracking-wider text-[var(--muted)]">
           <span>{SITE.role}</span>
           <span className="text-[var(--foreground)]">

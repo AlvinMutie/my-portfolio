@@ -4,25 +4,117 @@ import { useState, useEffect } from "react";
 import { ArrowUpRight, Github, Globe, X, CheckCircle2 } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import type { DeckCard } from "@/components/kokonutui/card-stack";
-import LenticularCard, { type LenticularFrame } from "@/components/kokonutui/lenticular-card";
 import ProjectPreview from "@/components/ui/ProjectPreview";
 import StackIconGrid from "@/components/ui/StackIconGrid";
 import { PROJECTS, type ProjectItem } from "@/lib/data";
 
-const BASE_PATH = process.env.NODE_ENV === "production" ? "/my-portfolio" : "";
+function LiveSiteOverview({
+  project,
+  onOpenDetails,
+}: {
+  project: ProjectItem;
+  onOpenDetails: (p: ProjectItem) => void;
+}) {
+  const [iframeLoaded, setIframeLoaded] = useState(false);
 
-const SHIPPED_FRAMES: LenticularFrame[] = [
-  {
-    src: `${BASE_PATH}/previews/shuleni.png`,
-    title: "Shuleni Advantage",
-    detail: "School management & QR gate security",
-  },
-  {
-    src: `${BASE_PATH}/previews/kazini.png`,
-    title: "Kazini Advantage",
-    detail: "QR + GPS staff attendance platform",
-  },
-];
+  return (
+    <article className="group space-y-4">
+      <div
+        role="button"
+        tabIndex={0}
+        onClick={() => onOpenDetails(project)}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            onOpenDetails(project);
+          }
+        }}
+        className="relative rounded-3xl overflow-hidden border border-[var(--border)] bg-[var(--surface-elevated)] transition-all duration-300 hover:border-[var(--accent)] hover:-translate-y-1 hover:shadow-xl cursor-pointer"
+      >
+        {/* Minimal Browser Bar */}
+        <div className="flex items-center justify-between gap-3 px-4 py-2.5 border-b border-[var(--border)] bg-[var(--surface)]/90 text-[11px] font-mono text-[var(--muted)]">
+          <div className="flex items-center gap-1.5 shrink-0">
+            <span className="size-2.5 rounded-full bg-rose-400/80" />
+            <span className="size-2.5 rounded-full bg-amber-400/80" />
+            <span className="size-2.5 rounded-full bg-emerald-400/80" />
+          </div>
+          <span className="truncate flex-1 text-center opacity-80">
+            {project.liveUrl?.replace(/^https?:\/\//, "")}
+          </span>
+          <span className="inline-flex items-center gap-1.5 shrink-0 text-[10px] uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+            <span className="size-1.5 rounded-full bg-emerald-500 animate-pulse" />
+            Live
+          </span>
+        </div>
+
+        {/* Live Iframe Preview Viewport */}
+        <div className="relative w-full h-[260px] sm:h-[340px] md:h-[420px] overflow-hidden bg-[var(--surface)]">
+          {!iframeLoaded && (
+            <div className="absolute inset-0 z-0">
+              <ProjectPreview project={project} className="rounded-none border-0 h-full" />
+            </div>
+          )}
+
+          {project.liveUrl && (
+            <iframe
+              src={project.liveUrl}
+              title={`Live preview of ${project.title}`}
+              loading="lazy"
+              sandbox="allow-scripts allow-same-origin"
+              onLoad={() => setIframeLoaded(true)}
+              className="relative z-10 w-[160%] h-[160%] origin-top-left scale-[0.625] border-0 pointer-events-none bg-white"
+            />
+          )}
+
+          {/* Hover hint overlay */}
+          <div className="absolute inset-0 z-20 flex items-end justify-end p-4 bg-gradient-to-t from-black/25 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+            <span className="px-4 py-2 rounded-full bg-[#1C1917]/90 text-white font-mono text-[11px] uppercase tracking-wider shadow-md">
+              View overview &amp; stack
+            </span>
+          </div>
+        </div>
+      </div>
+
+      {/* Linda Jolly style metadata bar */}
+      <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 px-1">
+        <div className="space-y-1">
+          <button
+            type="button"
+            onClick={() => onOpenDetails(project)}
+            className="inline-flex items-center gap-2 font-sans text-sm sm:text-base font-semibold uppercase tracking-wide text-[var(--foreground)] group-hover:text-[var(--accent)] transition-colors cursor-pointer text-left"
+          >
+            <span>{project.title}</span>
+            <ArrowUpRight className="size-4 opacity-50 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100" />
+          </button>
+          <p className="text-sm text-[var(--muted)]">
+            {project.outcome} · {project.category}
+          </p>
+        </div>
+
+        <div className="flex items-center gap-4 shrink-0 font-mono text-[11px] uppercase tracking-wider">
+          <button
+            type="button"
+            onClick={() => onOpenDetails(project)}
+            className="text-[var(--muted)] hover:text-[var(--foreground)] transition-colors cursor-pointer"
+          >
+            Details
+          </button>
+          {project.liveUrl && (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-[var(--accent)] hover:underline underline-offset-4"
+            >
+              <Globe className="size-3.5" />
+              Open live
+            </a>
+          )}
+        </div>
+      </div>
+    </article>
+  );
+}
 
 /** Uses KokonutUI CardStack's DeckCard format, arranged cleanly in a responsive grid (not stacked). */
 function GithubDeckCard({
@@ -118,16 +210,16 @@ export default function ProjectsPage() {
           Shipped products &amp; GitHub builds.
         </h1>
         <p className="text-sm sm:text-base text-[var(--muted)] leading-relaxed">
-          Tilt the card to flip between my live shipped products, or click any project below to see what it does and the stack behind it.
+          Click any shipped product or GitHub card to see what it is, what it does, and the stack behind it.
         </p>
       </header>
 
-      {/* ─── SECTION 1: SHIPPED (KokonutUI LenticularCard) ─── */}
-      <section className="space-y-10">
+      {/* ─── SECTION 1: SHIPPED (Live Iframe Previews) ─── */}
+      <section className="space-y-12">
         <div className="flex items-end justify-between border-b border-[var(--border)] pb-4">
           <div className="space-y-1">
             <p className="font-mono text-[11px] uppercase tracking-widest text-[var(--accent)]">
-              01 / Interactive Showcase
+              01 / Live Overviews
             </p>
             <h2 className="editorial-serif text-3xl sm:text-4xl">Shipped</h2>
           </div>
@@ -136,86 +228,18 @@ export default function ProjectsPage() {
           </span>
         </div>
 
-        <div className="w-full flex flex-col items-center gap-3">
-          <LenticularCard
-            frames={SHIPPED_FRAMES}
-            defaultFrame={0}
-            rib={6}
-            className="w-full max-w-3xl aspect-[16/10]"
-          />
-          <p className="font-mono text-[11px] text-[var(--muted)] text-center">
-            Move your cursor or use arrow keys to tilt between Shuleni Advantage and Kazini Advantage
-          </p>
-        </div>
-
-        {/* Clickable metadata rows for description, highlights & tech stack */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div className="space-y-16">
           {shipped.map((project) => (
-            <div
+            <LiveSiteOverview
               key={project.slug}
-              className="group rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] p-5 sm:p-6 flex flex-col justify-between gap-4 hover:border-[var(--accent)] transition-colors"
-            >
-              <div className="space-y-2">
-                <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-wider">
-                  <span className={project.accentText}>
-                    {project.number} · {project.category}
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400">
-                    <span className="size-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                    Live
-                  </span>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setActiveProject(project)}
-                  className="text-left inline-flex items-center gap-2 font-sans text-lg font-semibold text-[var(--foreground)] group-hover:text-[var(--accent)] transition-colors cursor-pointer"
-                >
-                  <span>{project.title}</span>
-                  <ArrowUpRight className="size-4 opacity-50 group-hover:opacity-100" />
-                </button>
-                <p className="text-sm text-[var(--muted)] leading-relaxed">
-                  {project.outcome}
-                </p>
-              </div>
-
-              <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[var(--border)]">
-                <div className="flex flex-wrap gap-1.5">
-                  {project.tags.slice(0, 3).map((tag) => (
-                    <span
-                      key={tag}
-                      className="px-2.5 py-0.5 rounded-full text-[10px] font-mono bg-[var(--surface)] text-[var(--muted)]"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-                <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-wider">
-                  <button
-                    type="button"
-                    onClick={() => setActiveProject(project)}
-                    className="text-[var(--foreground)] hover:text-[var(--accent)] cursor-pointer"
-                  >
-                    Overview
-                  </button>
-                  {project.liveUrl && (
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-[var(--accent)] hover:underline underline-offset-4"
-                    >
-                      <Globe className="size-3.5" />
-                      Site
-                    </a>
-                  )}
-                </div>
-              </div>
-            </div>
+              project={project}
+              onOpenDetails={setActiveProject}
+            />
           ))}
         </div>
       </section>
 
-      {/* ─── SECTION 2: ON GITHUB (CardStack DeckCard layout, well arranged in a grid) ─── */}
+      {/* ─── SECTION 2: ON GITHUB (Well-arranged responsive grid) ─── */}
       <section className="space-y-10">
         <div className="flex items-end justify-between border-b border-[var(--border)] pb-4">
           <div className="space-y-1">
