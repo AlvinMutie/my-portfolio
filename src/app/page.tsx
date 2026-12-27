@@ -38,52 +38,11 @@ export default function HomePage() {
         selector="[data-index-heading]"
         className="max-w-6xl mx-auto px-4 sm:px-6 md:px-10"
       >
-        {/* ─── WELCOMING HERO ─── */}
-        <section className="relative w-full pt-20 sm:pt-28 md:pt-32 pb-16 space-y-10 overflow-x-clip">
+        {/* ─── HERO ─── */}
+        <section className="relative w-full pt-8 sm:pt-12 md:pt-14 pb-10 space-y-8 overflow-x-clip">
           <div className="relative space-y-5">
-            {/* Hand-drawn dotted arrow pointing at "Welcome, glad you're here." */}
-            <div
-              aria-hidden="true"
-              className="hidden lg:flex flex-col items-end absolute -left-24 -top-5 pointer-events-none select-none text-[var(--accent)]/80"
-            >
-              <span className="font-mono text-[10px] italic -rotate-6 mb-0.5 text-[var(--muted)]">
-                start here
-              </span>
-              <svg
-                width="82"
-                height="40"
-                viewBox="0 0 82 40"
-                fill="none"
-                className="overflow-visible"
-              >
-                <path
-                  d="M6 6 C 22 24, 48 30, 74 26"
-                  stroke="currentColor"
-                  strokeWidth="1.4"
-                  strokeDasharray="3.5 3.5"
-                  strokeLinecap="round"
-                />
-                <path
-                  d="M67 21 L 75 26 L 68 32"
-                  stroke="currentColor"
-                  strokeWidth="1.4"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </div>
-
-            <motion.p
-              data-index-heading=""
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-              className="font-mono text-xs tracking-wide text-[var(--accent)]"
-            >
-              Welcome, glad you&apos;re here.
-            </motion.p>
-
             <motion.div
+              data-index-heading=""
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.75, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
@@ -162,7 +121,7 @@ export default function HomePage() {
         </section>
 
         {/* ─── A BIT ABOUT ME ─── */}
-        <section className="w-full py-10 md:py-16">
+        <section className="w-full py-8 md:py-12">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-10 items-start">
             <h2
               data-index-heading=""
@@ -211,7 +170,7 @@ export default function HomePage() {
         </section>
 
         {/* ─── GITHUB ACTIVITY TERRAIN ─── */}
-        <section className="w-full pt-10 pb-24 space-y-5">
+        <section className="w-full pt-8 pb-20 space-y-5">
           <div className="space-y-1">
             <p className="font-mono text-[11px] uppercase tracking-widest text-[var(--accent)]">
               Lately

@@ -20,7 +20,7 @@ export default function ContactPage() {
   };
 
   return (
-    <main className="linen-cobalt text-white flex-1 min-h-[calc(100vh-4rem)] flex flex-col justify-center overflow-x-clip">
+    <main className="linen-cobalt text-white flex-1 min-h-[calc(100dvh-4rem)] flex flex-col justify-center overflow-x-clip">
       <section className="max-w-4xl mx-auto w-full px-4 sm:px-6 md:px-10 py-16 sm:py-24 space-y-12">
         {/* KokonutUI BalloonText on Alvin Mutie */}
         <div className="w-full flex flex-col items-start">

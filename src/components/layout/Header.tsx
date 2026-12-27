@@ -20,7 +20,13 @@ export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--background)]/90 backdrop-blur-md">
+    <header
+      className="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--background)]/90 backdrop-blur-md"
+      style={{
+        WebkitBackdropFilter: "blur(12px)",
+        paddingTop: "env(safe-area-inset-top)",
+      }}
+    >
       <div className="w-full px-3 sm:px-5 h-16 flex items-center justify-between gap-3">
         {/* Top-left corner transparent monogram logo blending in both light & dark mode */}
         <Link

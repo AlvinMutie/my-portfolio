@@ -11,7 +11,10 @@ const BASE_PATH = process.env.NODE_ENV === "production" ? "/my-portfolio" : "";
 export default function Footer() {
   return (
     <footer className="relative overflow-hidden border-t border-[var(--border)] bg-gradient-to-b from-[#FDFCF8] via-[#DCE9FE] to-[#93C5FD] dark:from-[#11100F] dark:via-[#11203D] dark:to-[#0A162C] text-[#0F172A] dark:text-[#F1F5F9] transition-colors">
-      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 md:px-10 pt-12 pb-8 space-y-8">
+      <div
+        className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 md:px-10 pt-12 space-y-8"
+        style={{ paddingBottom: "calc(2rem + env(safe-area-inset-bottom))" }}
+      >
         {/* Footer Links Grid */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-8 text-sm">
           <div className="space-y-3">

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Instrument_Serif, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/layout/Header";
@@ -22,6 +22,16 @@ const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
 });
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#FDFCF8" },
+    { media: "(prefers-color-scheme: dark)", color: "#11100F" },
+  ],
+};
+
 export const metadata: Metadata = {
   title: {
     default: "Alvin Mutie | Software Developer",
@@ -29,6 +39,14 @@ export const metadata: Metadata = {
   },
   description:
     "Portfolio of Alvin Mutie. Problem-solving tools, web platforms, and open-source software built from Nairobi, Kenya.",
+  appleWebApp: {
+    capable: true,
+    title: "Alvin Mutie",
+    statusBarStyle: "default",
+  },
+  formatDetection: {
+    telephone: false,
+  },
 };
 
 export default function RootLayout({
@@ -59,7 +77,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${geistSans.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} antialiased min-h-screen flex flex-col bg-[var(--background)] text-[var(--foreground)] paper-grain`}
+        className={`${geistSans.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} antialiased min-h-[100dvh] flex flex-col bg-[var(--background)] text-[var(--foreground)] paper-grain`}
         suppressHydrationWarning
       >
         <Header />
