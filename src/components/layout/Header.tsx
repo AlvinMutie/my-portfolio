@@ -26,16 +26,13 @@ export default function Header() {
         <Link
           href="/"
           aria-label={`${SITE.name} home`}
-          className="inline-flex items-center gap-2.5 group shrink-0"
+          className="inline-flex items-center group shrink-0"
         >
           <img
             src={`${BASE_PATH}/logo.jpg`}
             alt={`${SITE.name} logo`}
             className="size-9 object-contain mix-blend-multiply dark:invert dark:mix-blend-screen transition-transform duration-200 group-hover:scale-105"
           />
-          <span className="font-semibold text-sm tracking-tight whitespace-nowrap">
-            {SITE.name}
-          </span>
         </Link>
 
         {/* Center nav */}

@@ -111,7 +111,7 @@ export default function GithubActivityTerrain({
   };
 
   return (
-    <div ref={containerRef} className="space-y-2.5">
+    <div ref={containerRef}>
       <ActivityTerrain
         data={liveData?.counts}
         endDate={liveData?.endDate}
@@ -127,17 +127,6 @@ export default function GithubActivityTerrain({
           className ?? ""
         }`}
       />
-      <p className="text-[11px] font-mono text-[var(--muted)] flex flex-wrap items-center justify-between gap-2 px-1">
-        <span>Scroll to morph Flat ↔ 3D Terrain · Drag to orbit</span>
-        <span className="inline-flex items-center gap-1.5">
-          <span
-            className={`size-1.5 rounded-full ${
-              liveData?.isLive ? "bg-emerald-500" : "bg-amber-500"
-            }`}
-          />
-          {liveData?.isLive ? "Live GitHub feed" : "Preview terrain"}
-        </span>
-      </p>
     </div>
   );
 }
