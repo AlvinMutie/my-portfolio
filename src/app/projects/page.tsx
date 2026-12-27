@@ -1,13 +1,23 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { ArrowUpRight, Github, Globe, X, CheckCircle2 } from "lucide-react";
+import { ArrowUpRight, Github, Globe, X, CheckCircle2, Play } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import type { DeckCard } from "@/components/kokonutui/card-stack";
 import ProjectPreview from "@/components/ui/ProjectPreview";
 import StackIconGrid from "@/components/ui/StackIconGrid";
-import { PROJECTS, type ProjectItem } from "@/lib/data";
+import { PROJECTS, SITE, type ProjectItem } from "@/lib/data";
 
+const BASE_PATH = process.env.NODE_ENV === "production" ? "/my-portfolio" : "";
+
+const SHIPPED_POSTERS: Record<string, string> = {
+  "shuleni-advantage": `${BASE_PATH}/previews/shuleni.png`,
+  "kazini-advantage": `${BASE_PATH}/previews/kazini.png`,
+};
+
+/** Clean, glitch-free preview card for shipped sites.
+ *  Renders inactive (crisp poster) while scrolling so the GPU never jitters,
+ *  and lets visitors optionally toggle the live iframe on demand. */
 function LiveSiteOverview({
   project,
   onOpenDetails,
@@ -15,63 +25,74 @@ function LiveSiteOverview({
   project: ProjectItem;
   onOpenDetails: (p: ProjectItem) => void;
 }) {
-  const [iframeLoaded, setIframeLoaded] = useState(false);
+  const [liveActive, setLiveActive] = useState(false);
+  const poster = SHIPPED_POSTERS[project.slug];
 
   return (
     <article className="group space-y-4">
-      <div
-        role="button"
-        tabIndex={0}
-        onClick={() => onOpenDetails(project)}
-        onKeyDown={(e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            onOpenDetails(project);
-          }
-        }}
-        className="relative rounded-3xl overflow-hidden border border-[var(--border)] bg-[var(--surface-elevated)] transition-all duration-300 hover:border-[var(--accent)] hover:-translate-y-1 hover:shadow-xl cursor-pointer"
-      >
-        {/* Minimal Browser Bar */}
-        <div className="flex items-center justify-between gap-3 px-4 py-2.5 border-b border-[var(--border)] bg-[var(--surface)]/90 text-[11px] font-mono text-[var(--muted)]">
-          <div className="flex items-center gap-1.5 shrink-0">
-            <span className="size-2.5 rounded-full bg-rose-400/80" />
-            <span className="size-2.5 rounded-full bg-amber-400/80" />
-            <span className="size-2.5 rounded-full bg-emerald-400/80" />
-          </div>
-          <span className="truncate flex-1 text-center opacity-80">
+      <div className="relative rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--surface-elevated)] transition-all duration-300 hover:border-[var(--accent)] hover:shadow-lg">
+        {/* Clean Minimal Browser Bar */}
+        <div className="flex items-center justify-between gap-3 px-4 py-2.5 border-b border-[var(--border)] bg-[var(--surface)]/70 text-[11px] font-mono text-[var(--muted)]">
+          <span className="truncate opacity-85">
             {project.liveUrl?.replace(/^https?:\/\//, "")}
           </span>
-          <span className="inline-flex items-center gap-1.5 shrink-0 text-[10px] uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
-            <span className="size-1.5 rounded-full bg-emerald-500 animate-pulse" />
-            Live
-          </span>
+
+          <div className="flex items-center gap-3 shrink-0">
+            {project.liveUrl && (
+              <button
+                type="button"
+                onClick={() => setLiveActive((v) => !v)}
+                className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full border border-[var(--border)] bg-[var(--surface-elevated)] text-[var(--foreground)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors cursor-pointer"
+              >
+                <Play className={`size-2.5 ${liveActive ? "text-emerald-600" : ""}`} />
+                <span>{liveActive ? "Static View" : "Load Live"}</span>
+              </button>
+            )}
+          </div>
         </div>
 
-        {/* Live Iframe Preview Viewport */}
-        <div className="relative w-full h-[260px] sm:h-[340px] md:h-[420px] overflow-hidden bg-[var(--surface)]">
-          {!iframeLoaded && (
-            <div className="absolute inset-0 z-0">
-              <ProjectPreview project={project} className="rounded-none border-0 h-full" />
-            </div>
-          )}
-
-          {project.liveUrl && (
+        {/* Viewport: smooth inactive poster by default, interactive live iframe only on click */}
+        <div className="relative w-full h-[240px] sm:h-[320px] md:h-[400px] overflow-hidden bg-[#FDFCF8] dark:bg-[#171615]">
+          {liveActive && project.liveUrl ? (
             <iframe
               src={project.liveUrl}
-              title={`Live preview of ${project.title}`}
-              loading="lazy"
-              sandbox="allow-scripts allow-same-origin"
-              onLoad={() => setIframeLoaded(true)}
-              className="relative z-10 w-[160%] h-[160%] origin-top-left scale-[0.625] border-0 pointer-events-none bg-white"
+              title={`Live view of ${project.title}`}
+              sandbox="allow-scripts allow-same-origin allow-forms"
+              className="w-full h-full border-0 bg-white"
             />
-          )}
+          ) : (
+            <button
+              type="button"
+              onClick={() => onOpenDetails(project)}
+              className="relative w-full h-full block text-left cursor-pointer"
+              aria-label={`Open overview for ${project.title}`}
+            >
+              {poster ? (
+                <img
+                  src={poster}
+                  alt={`${project.title} preview`}
+                  loading="lazy"
+                  className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.015]"
+                />
+              ) : (
+                <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center space-y-2 bg-[#F8F7F4] dark:bg-[#1A1816]">
+                  <p className="text-lg font-semibold text-[var(--foreground)]">
+                    {project.title}
+                  </p>
+                  <p className="text-sm text-[var(--muted)] max-w-md">
+                    {project.outcome}
+                  </p>
+                </div>
+              )}
 
-          {/* Hover hint overlay */}
-          <div className="absolute inset-0 z-20 flex items-end justify-end p-4 bg-gradient-to-t from-black/25 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-200">
-            <span className="px-4 py-2 rounded-full bg-[#1C1917]/90 text-white font-mono text-[11px] uppercase tracking-wider shadow-md">
-              View overview &amp; stack
-            </span>
-          </div>
+              {/* Subtle bottom scrim only on hover */}
+              <div className="absolute inset-0 flex items-end justify-end p-4 bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+                <span className="px-4 py-2 rounded-full bg-[#1C1917]/90 text-white font-mono text-[11px] uppercase tracking-wider shadow-sm">
+                  View overview &amp; stack
+                </span>
+              </div>
+            </button>
+          )}
         </div>
       </div>
 
@@ -116,7 +137,8 @@ function LiveSiteOverview({
   );
 }
 
-/** Uses KokonutUI CardStack's DeckCard format, arranged cleanly in a responsive grid (not stacked). */
+/** Well-arranged GitHub repo card using DeckCard structure.
+ *  Smoothly lifts and reveals a short hover summary; click opens full details modal. */
 function GithubDeckCard({
   card,
   project,
@@ -130,7 +152,7 @@ function GithubDeckCard({
     <button
       type="button"
       onClick={() => onSelect(project)}
-      className="group text-left w-full h-full flex flex-col overflow-hidden rounded-[22px] border border-[var(--border)] bg-[var(--surface-elevated)] shadow-xs transition-all duration-300 hover:border-[var(--accent)] hover:-translate-y-1 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] cursor-pointer"
+      className="group text-left w-full h-full flex flex-col overflow-hidden rounded-[22px] border border-[var(--border)] bg-[var(--surface-elevated)] shadow-xs transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[var(--accent)] hover:-translate-y-1.5 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] cursor-pointer"
     >
       <div className="w-full h-44 overflow-hidden border-b border-[var(--border)]">
         {card.art}
@@ -142,7 +164,7 @@ function GithubDeckCard({
             <span className={project.accentText}>
               {project.number} · {project.category}
             </span>
-            <Github className="size-3.5 opacity-60 group-hover:opacity-100" />
+            <Github className="size-3.5 opacity-60 group-hover:opacity-100 transition-opacity" />
           </div>
           <h3 className="text-lg font-semibold tracking-tight text-[var(--foreground)] group-hover:text-[var(--accent)] transition-colors">
             {card.title}
@@ -152,26 +174,72 @@ function GithubDeckCard({
           </p>
         </div>
 
-        <div className="pt-3 border-t border-[var(--border)] flex flex-wrap gap-1.5">
-          {project.tags.slice(0, 3).map((tag) => (
-            <span
-              key={tag}
-              className="px-2.5 py-0.5 rounded-full text-[10px] font-mono bg-[var(--surface)] text-[var(--muted)]"
-            >
-              {tag}
-            </span>
-          ))}
+        <div className="pt-3 border-t border-[var(--border)] flex items-center justify-between gap-2">
+          <div className="flex flex-wrap gap-1.5">
+            {project.tags.slice(0, 3).map((tag) => (
+              <span
+                key={tag}
+                className="px-2.5 py-0.5 rounded-full text-[10px] font-mono bg-[var(--surface)] text-[var(--muted)]"
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
+          <ArrowUpRight className="size-4 shrink-0 text-[var(--muted)] opacity-0 -translate-x-1 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0 group-hover:text-[var(--accent)]" />
         </div>
       </div>
     </button>
   );
 }
 
+/** Extract repo name from a GitHub URL like https://github.com/AlvinMutie/HomeNet */
+function getRepoName(url?: string): string | null {
+  if (!url) return null;
+  const match = url.match(/github\.com\/[^/]+\/([^/?#]+)/i);
+  return match ? match[1].toLowerCase() : null;
+}
+
 export default function ProjectsPage() {
   const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
+  // Null = not yet checked (show default list). Set = verified public repos from GitHub API.
+  const [publicRepos, setPublicRepos] = useState<Set<string> | null>(null);
 
   const shipped = PROJECTS.filter((p) => p.status === "Shipped");
-  const githubProjects = PROJECTS.filter((p) => p.status === "GitHub");
+  const allGithubProjects = PROJECTS.filter((p) => p.status === "GitHub");
+
+  // Live check against GitHub's public repos API so if a repo is turned private, it disappears automatically
+  useEffect(() => {
+    let cancelled = false;
+    async function checkPublicRepos() {
+      try {
+        const res = await fetch(
+          `https://api.github.com/users/${encodeURIComponent(SITE.githubUsername)}/repos?per_page=100`
+        );
+        if (!res.ok) return;
+        const data = (await res.json()) as { name?: string; private?: boolean }[];
+        if (!Array.isArray(data) || cancelled) return;
+        const names = new Set(
+          data
+            .filter((r) => r.name && !r.private)
+            .map((r) => r.name!.toLowerCase())
+        );
+        setPublicRepos(names);
+      } catch {
+        // Offline / rate-limited: keep static list safely
+      }
+    }
+    checkPublicRepos();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const githubProjects = publicRepos
+    ? allGithubProjects.filter((p) => {
+        const repoName = getRepoName(p.githubUrl);
+        return repoName ? publicRepos.has(repoName) : true;
+      })
+    : allGithubProjects;
 
   const githubCards: { card: DeckCard; project: ProjectItem }[] = githubProjects.map(
     (project) => ({
@@ -204,22 +272,22 @@ export default function ProjectsPage() {
       {/* Header */}
       <header className="space-y-4 max-w-2xl">
         <p className="font-mono text-[11px] uppercase tracking-widest text-[var(--accent)]">
-          Selected Work [0{PROJECTS.length}]
+          Selected Work [0{shipped.length + githubProjects.length}]
         </p>
         <h1 className="editorial-serif text-[clamp(2.8rem,6.5vw,4.8rem)] leading-[0.96]">
           Shipped products &amp; GitHub builds.
         </h1>
         <p className="text-sm sm:text-base text-[var(--muted)] leading-relaxed">
-          Click any shipped product or GitHub card to see what it is, what it does, and the stack behind it.
+          Click any project to see what it is, what it does, and the stack behind it. Live products also include a toggleable live view.
         </p>
       </header>
 
-      {/* ─── SECTION 1: SHIPPED (Live Iframe Previews) ─── */}
+      {/* ─── SECTION 1: SHIPPED (Smooth inactive preview + optional live iframe toggle) ─── */}
       <section className="space-y-12">
         <div className="flex items-end justify-between border-b border-[var(--border)] pb-4">
           <div className="space-y-1">
             <p className="font-mono text-[11px] uppercase tracking-widest text-[var(--accent)]">
-              01 / Live Overviews
+              01 / Live Products
             </p>
             <h2 className="editorial-serif text-3xl sm:text-4xl">Shipped</h2>
           </div>
@@ -239,12 +307,12 @@ export default function ProjectsPage() {
         </div>
       </section>
 
-      {/* ─── SECTION 2: ON GITHUB (Well-arranged responsive grid) ─── */}
+      {/* ─── SECTION 2: ON GITHUB (Auto-hides private repos) ─── */}
       <section className="space-y-10">
         <div className="flex items-end justify-between border-b border-[var(--border)] pb-4">
           <div className="space-y-1">
             <p className="font-mono text-[11px] uppercase tracking-widest text-[var(--accent)]">
-              02 / Open Source Repositories
+              02 / Public Repositories
             </p>
             <h2 className="editorial-serif text-3xl sm:text-4xl">On GitHub</h2>
           </div>

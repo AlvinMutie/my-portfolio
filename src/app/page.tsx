@@ -13,15 +13,6 @@ export default function HomePage() {
       {/* ─── HERO ONLY ─── */}
       <section className="max-w-6xl mx-auto w-full px-4 sm:px-6 md:px-10 py-16 sm:py-24 md:py-28 space-y-10 overflow-x-clip">
         <div className="space-y-6">
-          <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className="font-mono text-[11px] uppercase tracking-widest text-[var(--accent)]"
-          >
-            Hey, I&apos;m based in {SITE.location}
-          </motion.p>
-
           {/* Interactive KokonutUI PluckedText on Alvin Mutie */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
