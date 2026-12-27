@@ -7,6 +7,8 @@ import { Search, Menu, X } from "lucide-react";
 import SwitchButton from "@/components/kokonutui/switch-button";
 import { SITE } from "@/lib/data";
 
+const BASE_PATH = process.env.NODE_ENV === "production" ? "/my-portfolio" : "";
+
 const NAV_LINKS = [
   { href: "/projects", label: "Work" },
   { href: "/about", label: "About" },
@@ -22,8 +24,12 @@ export default function Header() {
     <header className="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--background)]/90 backdrop-blur-md">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 md:px-10 h-16 flex items-center justify-between gap-3">
         <Link href="/" className="inline-flex items-center gap-2.5 group shrink-0">
-          <span className="size-7 rounded-lg bg-[var(--espresso)] dark:bg-[#F5F2EB] text-[#FDFCF8] dark:text-[#11100F] flex items-center justify-center font-mono text-[11px] font-bold transition-transform group-hover:-rotate-6">
-            AM
+          <span className="size-8 rounded-lg overflow-hidden border border-[var(--border)] bg-white dark:bg-[#11100F] flex items-center justify-center transition-transform group-hover:-rotate-3">
+            <img
+              src={`${BASE_PATH}/logo.jpg`}
+              alt={`${SITE.name} logo`}
+              className="w-full h-full object-cover scale-[1.35] dark:invert"
+            />
           </span>
           <span className="font-semibold text-sm tracking-tight whitespace-nowrap">
             {SITE.name}
