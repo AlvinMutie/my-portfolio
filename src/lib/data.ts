@@ -261,3 +261,102 @@ export const STACK_ITEMS: StackItem[] = [
   { id: "chrome", name: "Chrome Extensions", color: "#15803D", group: "AI, Networking & Tooling" },
   { id: "network", name: "mDNS / OUI Networking", color: "#4338CA", group: "AI, Networking & Tooling" },
 ];
+
+export interface ExperimentItem {
+  slug: string;
+  number: string;
+  title: string;
+  outcome: string;
+  tagline: string;
+  intro: string;
+  category: string;
+  status: "Live Experiment";
+  liveUrl: string;
+  githubUrl: string;
+  tags: string[];
+  accentBg: string;
+  accentText: string;
+  highlights: { title: string; detail: string }[];
+  controls: { key: string; action: string }[];
+  modules: { path: string; role: string }[];
+}
+
+export const EXPERIMENTS: ExperimentItem[] = [
+  {
+    slug: "autopark-3d-simulation",
+    number: "01",
+    title: "AutoPark 3D",
+    outcome: "Teaching a car to reverse-park itself in the browser",
+    tagline: "Interactive 3D motion-planning and parking simulator",
+    intro:
+      "I wanted to see how autonomous parking planners actually pick a safe curve, dodge obstacles, and steer into a tight bay without relying on a backend. So I built a 12-bay parking lot right in the browser with real collision math, procedural shaders, and live telemetry.",
+    category: "3D Simulation",
+    status: "Live Experiment",
+    liveUrl: "https://alvinmutie.github.io/autopark-3d-simulation/",
+    githubUrl: "https://github.com/AlvinMutie/autopark-3d-simulation",
+    tags: [
+      "React",
+      "Vite",
+      "Three.js 0.188",
+      "TSL (WebGPU / WebGL2)",
+      "React Three Fiber",
+      "SAT Collision Math",
+    ],
+    accentBg: "bg-[#E8F0FE] dark:bg-[#131C2E]",
+    accentText: "text-[#1D4ED8] dark:text-[#93C5FD]",
+    highlights: [
+      {
+        title: "Live Space Detection & Scoring",
+        detail:
+          "Checks all 12 parking bays against live vehicle and cone bounding boxes, clearance margins, and EV charger availability.",
+      },
+      {
+        title: "Reverse-Perpendicular Pathfinding",
+        detail:
+          "Samples candidate turning radii and entry offsets (S-curve approach, constant-radius reverse arc, straight bay alignment) and tests every pose with Separating Axis Theorem (SAT) oriented bounding box checks.",
+      },
+      {
+        title: "Planner Debug Overlay",
+        detail:
+          "Press D to inspect rejected colliding curves in red, valid runners-up in slate, and the winning path's swept vehicle chassis footprints.",
+      },
+      {
+        title: "Obstacle Stress-Testing & Pedestrian Yielding",
+        detail:
+          "Drop traffic cones onto the asphalt to watch the planner immediately reroute (or report No Feasible Path if blocked), or toggle a pedestrian to trigger corridor deceleration and automatic resume.",
+      },
+      {
+        title: "Procedural TSL Shaders & Lighting",
+        detail:
+          "World-space asphalt, Fresnel clearcoat EV paint, animated trajectory pulse ribbons, and a radial radar sweep built with Three.js TSL on WebGPU with automatic WebGL2 fallback, plus Day and Dusk lighting modes.",
+      },
+    ],
+    controls: [
+      { key: "Space", action: "Start, pause, or resume parking" },
+      { key: "R", action: "Reset vehicle to start pose" },
+      { key: "1 / 2 / 3", action: "Switch camera (Iso, Top, Chase)" },
+      { key: "D", action: "Toggle Planner Debug overlay" },
+      { key: "L", action: "Toggle Day and Dusk lighting" },
+      { key: "Click bay", action: "Select any open target bay in 3D" },
+      { key: "+ Place Cone", action: "Drop or remove cones on the asphalt" },
+    ],
+    modules: [
+      {
+        path: "src/simulation/parkingLogic.js",
+        role: "Space detection, bay scoring, and live obstacle aggregation.",
+      },
+      {
+        path: "src/simulation/pathfinding.js",
+        role: "Candidate curve generation, SAT OBB collision checks, and debug summaries.",
+      },
+      {
+        path: "src/simulation/vehicleMovement.js",
+        role: "Kinematics, steering angle, wheel spin, and pedestrian yielding.",
+      },
+      {
+        path: "src/shaders/tslMaterials.js",
+        role: "Reusable Three.js TSL node materials with WebGPU + WebGL2 support.",
+      },
+    ],
+  },
+];

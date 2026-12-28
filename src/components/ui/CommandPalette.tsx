@@ -7,6 +7,7 @@ import {
   Search,
   Home,
   FolderOpen,
+  Sparkles,
   Mail,
   SunMoon,
   Copy,
@@ -15,7 +16,7 @@ import {
   ArrowUpRight,
   X,
 } from "lucide-react";
-import { PROJECTS, SITE } from "@/lib/data";
+import { EXPERIMENTS, PROJECTS, SITE } from "@/lib/data";
 
 interface ActionItem {
   id: string;
@@ -46,7 +47,16 @@ export default function CommandPalette() {
     return [
       { id: "home", label: "Home", hint: "Overview", group: "Pages", icon: <Home className="size-4" />, run: () => router.push("/") },
       { id: "projects", label: "Work", hint: "Real projects", group: "Pages", icon: <FolderOpen className="size-4" />, run: () => router.push("/projects") },
+      { id: "playground", label: "Playground", hint: "Side experiments", group: "Pages", icon: <Sparkles className="size-4" />, run: () => router.push("/playground") },
       { id: "contact", label: "Contact", hint: "Get in touch", group: "Pages", icon: <Mail className="size-4" />, run: () => router.push("/contact") },
+      ...EXPERIMENTS.map((e) => ({
+        id: `exp-${e.slug}`,
+        label: e.title,
+        hint: "Playground",
+        group: "Work" as const,
+        icon: <ArrowUpRight className="size-4" />,
+        run: () => router.push(`/playground/${e.slug}`),
+      })),
       ...PROJECTS.map((p) => ({
         id: `proj-${p.slug}`,
         label: p.title,
