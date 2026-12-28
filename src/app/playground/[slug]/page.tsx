@@ -1,13 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight, Github, Globe } from "lucide-react";
-import {
-  AutoParkLotIllustration,
-  AutoParkPipelineIllustration,
-  AutoParkPlannerIllustration,
-  AutoParkTelemetryCard,
-} from "@/components/ui/AutoParkIllustrations";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import AutoParkLiveEmbed from "@/components/ui/AutoParkLiveEmbed";
 import { EXPERIMENTS } from "@/lib/data";
 
@@ -36,215 +30,125 @@ export default async function PlaygroundDetailPage({
   if (!exp) notFound();
 
   return (
-    <main className="max-w-4xl mx-auto w-full px-4 sm:px-6 md:px-10 py-12 sm:py-16 md:py-20 space-y-16">
-      {/* Back link */}
-      <div>
-        <Link
-          href="/playground"
-          className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[var(--muted)] hover:text-[var(--accent)] transition-colors"
-        >
-          <ArrowLeft className="size-3.5" /> Back to Playground
-        </Link>
-      </div>
+    <main className="max-w-4xl mx-auto w-full px-5 sm:px-6 md:px-10 py-12 sm:py-16 space-y-14">
+      <Link
+        href="/playground"
+        className="inline-flex items-center gap-2 font-mono text-xs text-[var(--muted)] hover:text-[var(--foreground)] transition-colors"
+      >
+        <ArrowLeft className="size-3.5" />
+        Playground
+      </Link>
 
-      {/* Belle Duffner style centered editorial header */}
-      <header className="text-center max-w-2xl mx-auto space-y-5">
-        <p className="font-mono text-[11px] uppercase tracking-widest text-[var(--accent)]">
-          {exp.number} · {exp.category} · {exp.status}
-        </p>
-        <h1 className="editorial-serif text-[clamp(2.6rem,6vw,4.5rem)] leading-[0.98]">
-          {exp.outcome}
+      {/* Editorial header */}
+      <header className="space-y-4">
+        <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] uppercase tracking-wider text-[var(--muted)]">
+          <span>{exp.category}</span>
+          <span>/</span>
+          <span>{exp.tags.slice(0, 3).join(", ")}</span>
+        </div>
+
+        <h1 className="editorial-serif text-4xl sm:text-5xl md:text-6xl leading-[1.02]">
+          {exp.title}
         </h1>
-        <p className="text-base sm:text-[17px] text-[var(--muted)] leading-relaxed">
+
+        <p className="text-base sm:text-[17px] text-[var(--muted)] max-w-2xl leading-relaxed">
           {exp.intro}
         </p>
-        <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+
+        <div className="flex flex-wrap items-center gap-6 pt-2 text-sm font-mono">
           <a
             href={exp.liveUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-medium bg-[#1D4ED8] text-white hover:bg-[#1E40AF] transition-colors"
+            className="inline-flex items-center gap-1.5 text-[var(--accent)] underline underline-offset-4 decoration-[var(--accent)]/40 hover:decoration-[var(--accent)] transition-colors"
           >
-            <Globe className="size-4" />
-            Launch simulator
-            <ArrowUpRight className="size-4" />
+            Open live simulator
+            <ArrowUpRight className="size-3.5" />
           </a>
           <a
             href={exp.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-medium border border-[var(--border-strong)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
+            className="inline-flex items-center gap-1.5 text-[var(--foreground)] underline underline-offset-4 decoration-[var(--border-strong)] hover:text-[var(--accent)] transition-colors"
           >
-            <Github className="size-4" />
-            View source
+            Source code
+            <ArrowUpRight className="size-3.5" />
           </a>
         </div>
       </header>
 
-      {/* Main Schematic Illustration */}
-      <section className="space-y-3">
-        <AutoParkLotIllustration />
-        <p className="text-center font-mono text-[11px] text-[var(--muted)]">
-          Top-down schematic of the 12-bay lot, EV bays, crosswalk, LiDAR sweep, and reverse-park trajectory.
-        </p>
-      </section>
-
-      {/* How It Works Pipeline */}
-      <section className="space-y-6">
-        <div className="space-y-1.5">
-          <p className="font-mono text-[11px] uppercase tracking-widest text-[var(--accent)]">
-            How it works
-          </p>
-          <h2 className="editorial-serif text-3xl sm:text-4xl">
-            From scanning bays to steering smoothly
-          </h2>
-        </div>
-        <AutoParkPipelineIllustration />
-      </section>
-
-      {/* Visual Breakdown: Planner Debug Overlay */}
-      <section className="space-y-6">
-        <div className="space-y-2 max-w-2xl">
-          <p className="font-mono text-[11px] uppercase tracking-widest text-[var(--accent)]">
-            Motion Planning
-          </p>
-          <h2 className="editorial-serif text-3xl sm:text-4xl">
-            Checking every candidate path for collisions
-          </h2>
-          <p className="text-sm sm:text-base text-[var(--muted)] leading-relaxed">
-            Pressing <kbd className="font-mono text-xs px-1.5 py-0.5 rounded bg-[var(--surface)] border border-[var(--border)]">D</kbd> shows the planner thinking out loud. Candidate curves that brush a parked car or cone get rejected with Separating Axis Theorem (SAT) bounding-box checks, while the winning arc renders its swept chassis footprints.
-          </p>
-        </div>
-        <AutoParkPlannerIllustration />
-      </section>
-
-      {/* Visual Breakdown: Telemetry HUD */}
-      <section className="space-y-6">
-        <div className="space-y-2 max-w-2xl">
-          <p className="font-mono text-[11px] uppercase tracking-widest text-[var(--accent)]">
-            Telemetry &amp; Feel
-          </p>
-          <h2 className="editorial-serif text-3xl sm:text-4xl">
-            Real-time clearance, steering trace &amp; lighting
-          </h2>
-          <p className="text-sm sm:text-base text-[var(--muted)] leading-relaxed">
-            Runs 100% locally in the browser with no backend or external textures. Built with Three.js TSL node materials on WebGPU (with automatic WebGL2 fallback), Day and Dusk lighting, and a pedestrian yielding trigger.
-          </p>
-        </div>
-        <AutoParkTelemetryCard />
-      </section>
-
-      {/* Feature List */}
-      <section className="space-y-6">
-        <p className="font-mono text-[11px] uppercase tracking-widest text-[var(--accent)]">
-          What&apos;s inside
-        </p>
-        <div className="border-t border-[var(--border)] divide-y divide-[var(--border)]">
-          {exp.highlights.map((item) => (
-            <div
-              key={item.title}
-              className="py-5 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6"
-            >
-              <h3 className="md:col-span-4 font-semibold text-sm sm:text-base text-[var(--foreground)]">
-                {item.title}
-              </h3>
-              <p className="md:col-span-8 text-sm text-[var(--muted)] leading-relaxed">
-                {item.detail}
-              </p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Controls & Shortcuts */}
-      <section className="space-y-5">
-        <p className="font-mono text-[11px] uppercase tracking-widest text-[var(--accent)]">
-          Controls &amp; shortcuts
-        </p>
-        <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] overflow-hidden divide-y divide-[var(--border)]">
-          {exp.controls.map((c) => (
-            <div
-              key={c.key}
-              className="px-5 py-3 flex items-center justify-between gap-4 text-sm"
-            >
-              <kbd className="font-mono text-xs px-2.5 py-1 rounded-lg bg-[var(--surface)] border border-[var(--border)] text-[var(--foreground)] shrink-0">
-                {c.key}
-              </kbd>
-              <span className="text-[var(--muted)] text-right">{c.action}</span>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Core Modules & Stack */}
-      <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] p-6 space-y-4">
-          <p className="font-mono text-[11px] uppercase tracking-widest text-[var(--muted)]">
-            Key modules
-          </p>
-          <ul className="space-y-3 text-sm">
-            {exp.modules.map((m) => (
-              <li key={m.path} className="space-y-0.5">
-                <code className="font-mono text-xs text-[var(--accent)]">{m.path}</code>
-                <p className="text-[var(--muted)] text-xs leading-relaxed">{m.role}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] p-6 space-y-4 flex flex-col justify-between">
-          <div className="space-y-4">
-            <p className="font-mono text-[11px] uppercase tracking-widest text-[var(--muted)]">
-              Tech stack
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {exp.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="px-3 py-1 rounded-full text-xs font-mono bg-[var(--surface)] border border-[var(--border)] text-[var(--foreground)]"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          <a
-            href={exp.liveUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-6 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium bg-[#1D4ED8] text-white hover:bg-[#1E40AF] transition-colors"
-          >
-            Try AutoPark live <ArrowUpRight className="size-4" />
-          </a>
-        </div>
-      </section>
-
-      {/* Optional inline simulator embed */}
-      <section className="space-y-4">
-        <p className="font-mono text-[11px] uppercase tracking-widest text-[var(--accent)]">
-          Try it right here
-        </p>
+      {/* Real live 3D simulation embed */}
+      <section className="space-y-2.5">
         <AutoParkLiveEmbed url={exp.liveUrl} title={exp.title} />
+        <p className="font-mono text-[11px] text-[var(--muted)]">
+          Runs locally in the browser with no backend. Click Interact inside the frame to orbit or trigger parking.
+        </p>
       </section>
 
-      {/* Footer Back link */}
-      <div className="pt-8 border-t border-[var(--border)] flex items-center justify-between gap-4">
-        <Link
-          href="/playground"
-          className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[var(--muted)] hover:text-[var(--accent)] transition-colors"
-        >
-          <ArrowLeft className="size-3.5" /> Back to Playground
-        </Link>
-        <a
-          href={exp.githubUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-[var(--accent)] hover:underline underline-offset-4"
-        >
-          Source on GitHub <ArrowUpRight className="size-3.5" />
-        </a>
-      </div>
+      {/* Clean typographic breakdown (no card clutter) */}
+      <section className="border-t border-[var(--border)] divide-y divide-[var(--border)]">
+        <div className="py-8 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8">
+          <h2 className="md:col-span-4 font-mono text-[11px] uppercase tracking-widest text-[var(--muted)] pt-1">
+            Implementation
+          </h2>
+          <div className="md:col-span-8 space-y-6">
+            {exp.highlights.map((item) => (
+              <div key={item.title} className="space-y-1">
+                <h3 className="text-sm sm:text-base font-semibold text-[var(--foreground)]">
+                  {item.title}
+                </h3>
+                <p className="text-sm text-[var(--muted)] leading-relaxed">
+                  {item.detail}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="py-8 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8">
+          <h2 className="md:col-span-4 font-mono text-[11px] uppercase tracking-widest text-[var(--muted)] pt-1">
+            Controls
+          </h2>
+          <div className="md:col-span-8 divide-y divide-[var(--border)]">
+            {exp.controls.map((c) => (
+              <div
+                key={c.key}
+                className="py-2.5 first:pt-0 last:pb-0 flex items-center justify-between gap-4 text-sm"
+              >
+                <span className="font-mono text-xs text-[var(--foreground)] shrink-0">
+                  {c.key}
+                </span>
+                <span className="text-[var(--muted)] text-right">{c.action}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="py-8 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8">
+          <h2 className="md:col-span-4 font-mono text-[11px] uppercase tracking-widest text-[var(--muted)] pt-1">
+            Modules
+          </h2>
+          <div className="md:col-span-8 space-y-4">
+            {exp.modules.map((m) => (
+              <div key={m.path} className="space-y-0.5">
+                <code className="font-mono text-xs text-[var(--foreground)]">
+                  {m.path}
+                </code>
+                <p className="text-sm text-[var(--muted)]">{m.role}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="py-8 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8">
+          <h2 className="md:col-span-4 font-mono text-[11px] uppercase tracking-widest text-[var(--muted)] pt-1">
+            Stack
+          </h2>
+          <p className="md:col-span-8 text-sm font-mono text-[var(--foreground)] leading-relaxed">
+            {exp.tags.join("  /  ")}
+          </p>
+        </div>
+      </section>
     </main>
   );
 }

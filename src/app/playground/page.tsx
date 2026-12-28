@@ -1,67 +1,68 @@
 import Link from "next/link";
-import { ArrowUpRight, Sparkles } from "lucide-react";
-import { AutoParkLotIllustration } from "@/components/ui/AutoParkIllustrations";
+import { ArrowUpRight } from "lucide-react";
+import AutoParkLiveEmbed from "@/components/ui/AutoParkLiveEmbed";
 import { EXPERIMENTS } from "@/lib/data";
 
 export const metadata = {
   title: "Playground",
-  description: "Side experiments, simulations, and things built out of curiosity.",
+  description: "Side experiments and prototypes.",
 };
 
 export default function PlaygroundPage() {
   return (
-    <main className="max-w-5xl mx-auto w-full px-4 sm:px-6 md:px-10 py-12 sm:py-16 md:py-20 space-y-16">
-      {/* Header */}
-      <header className="space-y-4 max-w-2xl">
-        <p className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-[var(--accent)]">
-          <Sparkles className="size-3.5" />
-          Playground [0{EXPERIMENTS.length}]
-        </p>
-        <h1 className="editorial-serif text-[clamp(2.8rem,6.5vw,4.8rem)] leading-[0.96]">
-          Things I&apos;ve been experimenting with on the side.
+    <main className="max-w-5xl mx-auto w-full px-5 sm:px-6 md:px-10 py-14 sm:py-20 space-y-12">
+      <header className="space-y-3 border-b border-[var(--border)] pb-8">
+        <h1 className="editorial-serif text-4xl sm:text-5xl md:text-6xl leading-[1.02]">
+          Playground
         </h1>
-        <p className="text-sm sm:text-base text-[var(--muted)] leading-relaxed">
-          Smaller builds, interactive simulations, and curiosity-driven prototypes. Click any experiment to read how it works before launching it.
+        <p className="text-sm sm:text-base text-[var(--muted)] max-w-xl">
+          Side experiments and prototypes built to test ideas outside client work.
         </p>
       </header>
 
-      {/* Belle Duffner style large rounded showcase cards */}
-      <section className="space-y-16">
+      <section className="space-y-14">
         {EXPERIMENTS.map((exp) => (
-          <article key={exp.slug} className="group space-y-6">
+          <article key={exp.slug} className="group space-y-4">
             <Link
               href={`/playground/${exp.slug}`}
-              className="block rounded-3xl transition-all duration-300 hover:-translate-y-1 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+              aria-label={`Read overview of ${exp.title}`}
+              className="block rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] transition-opacity hover:opacity-95"
             >
-              <AutoParkLotIllustration />
+              <AutoParkLiveEmbed
+                url={exp.liveUrl}
+                title={exp.title}
+                previewOnly={true}
+              />
             </Link>
 
-            {/* Centered editorial serif caption matching Belle Duffner */}
-            <div className="text-center max-w-2xl mx-auto space-y-2.5 px-2">
-              <Link
-                href={`/playground/${exp.slug}`}
-                className="inline-block editorial-serif text-3xl sm:text-4xl leading-[1.08] text-[var(--foreground)] group-hover:text-[var(--accent)] transition-colors"
-              >
-                {exp.outcome}
-              </Link>
-              <p className="font-mono text-[11px] uppercase tracking-wider text-[var(--muted)]">
-                {exp.title} · {exp.category} · {exp.status}
-              </p>
-              <div className="pt-2 flex flex-wrap items-center justify-center gap-4 text-xs font-mono uppercase tracking-wider">
+            <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-3 pt-1">
+              <div className="space-y-1">
                 <Link
                   href={`/playground/${exp.slug}`}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#1D4ED8] text-white hover:bg-[#1E40AF] transition-colors"
+                  className="inline-flex items-center gap-1.5 text-base font-semibold tracking-tight text-[var(--foreground)] group-hover:text-[var(--accent)] transition-colors"
                 >
-                  Read overview
-                  <ArrowUpRight className="size-3.5" />
+                  <span>{exp.title}</span>
+                  <ArrowUpRight className="size-4 opacity-45 group-hover:opacity-100 transition-opacity" />
+                </Link>
+                <p className="text-sm text-[var(--muted)]">
+                  {exp.tagline}
+                </p>
+              </div>
+
+              <div className="flex items-center gap-5 shrink-0 font-mono text-xs text-[var(--muted)]">
+                <Link
+                  href={`/playground/${exp.slug}`}
+                  className="hover:text-[var(--foreground)] transition-colors underline underline-offset-4 decoration-[var(--border-strong)]"
+                >
+                  Overview
                 </Link>
                 <a
                   href={exp.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[var(--border-strong)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
+                  className="inline-flex items-center gap-1 text-[var(--accent)] hover:underline underline-offset-4"
                 >
-                  Open live demo
+                  Live
                   <ArrowUpRight className="size-3.5" />
                 </a>
               </div>

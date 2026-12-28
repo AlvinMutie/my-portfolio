@@ -1,60 +1,89 @@
 "use client";
 
-import { useState } from "react";
-import { ArrowUpRight, Play } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowUpRight } from "lucide-react";
 
 interface AutoParkLiveEmbedProps {
   url: string;
   title: string;
+  /** Compact non-interactive preview mode for index cards. */
+  previewOnly?: boolean;
+  className?: string;
 }
 
-/** Optional toggleable live embed so scrolling stays smooth on desktop and mobile. */
-export default function AutoParkLiveEmbed({ url, title }: AutoParkLiveEmbedProps) {
-  const [open, setOpen] = useState(false);
+/** Real live embed of the 3D simulator, isolated onto its own GPU layer.
+ *  Scrolls smoothly by default; click "Interact" to unlock mouse & keyboard controls. */
+export default function AutoParkLiveEmbed({
+  url,
+  title,
+  previewOnly = false,
+  className,
+}: AutoParkLiveEmbedProps) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [mounted, setMounted] = useState(false);
+  const [interactive, setInteractive] = useState(false);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setMounted(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "300px 0px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   return (
-    <div className="rounded-3xl border border-[var(--border)] bg-[var(--surface-elevated)] overflow-hidden">
-      <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 border-b border-[var(--border)] bg-[var(--surface)]/75">
-        <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-[var(--muted)]">
-          <span className="size-2 rounded-full bg-emerald-500 animate-pulse" />
-          <span>Interactive Simulator</span>
-        </div>
-        <div className="flex items-center gap-3">
-          <button
-            type="button"
-            onClick={() => setOpen((v) => !v)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-mono border border-[var(--border-strong)] bg-[var(--surface-elevated)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors cursor-pointer"
-          >
-            <Play className="size-3" />
-            <span>{open ? "Hide embed" : "Run inline"}</span>
-          </button>
-          <a
-            href={url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-xs font-mono text-[var(--accent)] hover:underline underline-offset-4"
-          >
-            Full screen <ArrowUpRight className="size-3.5" />
-          </a>
-        </div>
-      </div>
-
-      {open ? (
-        <div className="relative w-full h-[460px] sm:h-[580px] bg-[#EEF3FB] dark:bg-[#0B1018]">
+    <div
+      ref={containerRef}
+      className={`relative w-full overflow-hidden rounded-xl border border-[var(--border)] bg-[#ECEFF3] dark:bg-[#0D1117] ${className ?? ""}`}
+      style={{ contain: "layout paint style", isolation: "isolate" }}
+    >
+      <div
+        className="relative w-full aspect-[16/10] sm:aspect-[16/9]"
+        style={{ transform: "translateZ(0)" }}
+      >
+        {mounted && (
           <iframe
             src={url}
             title={title}
-            sandbox="allow-scripts allow-same-origin"
-            className="w-full h-full border-0"
+            loading="lazy"
+            tabIndex={previewOnly || !interactive ? -1 : 0}
+            sandbox="allow-scripts allow-same-origin allow-forms"
+            className={`w-full h-full border-0 bg-[#ECEFF3] dark:bg-[#0D1117] ${
+              previewOnly || !interactive ? "pointer-events-none select-none" : ""
+            }`}
           />
-        </div>
-      ) : (
-        <div className="px-6 py-10 text-center space-y-3">
-          <p className="text-sm text-[var(--muted)] max-w-md mx-auto">
-            Click <strong className="text-[var(--foreground)] font-medium">Run inline</strong> to load the live 3D parking simulator right here, or open it full screen for the best camera and keyboard controls.
-          </p>
-        </div>
-      )}
+        )}
+
+        {/* Quiet corner control on the detail page */}
+        {!previewOnly && (
+          <div className="absolute bottom-3 right-3 z-10 flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setInteractive((v) => !v)}
+              className="px-3 py-1.5 rounded-md border border-black/15 dark:border-white/20 bg-white/92 dark:bg-[#11100F]/90 text-[11px] font-mono text-[var(--foreground)] backdrop-blur-sm hover:border-[var(--accent)] transition-colors cursor-pointer"
+            >
+              {interactive ? "Release scroll" : "Interact"}
+            </button>
+            <a
+              href={url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-md border border-black/15 dark:border-white/20 bg-white/92 dark:bg-[#11100F]/90 text-[11px] font-mono text-[var(--foreground)] backdrop-blur-sm hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
+            >
+              Full screen
+              <ArrowUpRight className="size-3" />
+            </a>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

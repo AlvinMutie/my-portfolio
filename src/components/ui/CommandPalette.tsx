@@ -7,7 +7,7 @@ import {
   Search,
   Home,
   FolderOpen,
-  Sparkles,
+  FlaskConical,
   Mail,
   SunMoon,
   Copy,
@@ -47,7 +47,7 @@ export default function CommandPalette() {
     return [
       { id: "home", label: "Home", hint: "Overview", group: "Pages", icon: <Home className="size-4" />, run: () => router.push("/") },
       { id: "projects", label: "Work", hint: "Real projects", group: "Pages", icon: <FolderOpen className="size-4" />, run: () => router.push("/projects") },
-      { id: "playground", label: "Playground", hint: "Side experiments", group: "Pages", icon: <Sparkles className="size-4" />, run: () => router.push("/playground") },
+      { id: "playground", label: "Playground", hint: "Side experiments", group: "Pages", icon: <FlaskConical className="size-4" />, run: () => router.push("/playground") },
       { id: "contact", label: "Contact", hint: "Get in touch", group: "Pages", icon: <Mail className="size-4" />, run: () => router.push("/contact") },
       ...EXPERIMENTS.map((e) => ({
         id: `exp-${e.slug}`,
